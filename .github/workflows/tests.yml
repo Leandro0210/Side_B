@@ -53,4 +53,5 @@ jobs:
       - run: ${{ matrix.python }} side_b_complaints.py --check
       - run: ${{ matrix.python }} side_b_residual_risks.py --check
       - run: ${{ matrix.python }} side_b_independent_regression.py --check
+      - run: ${{ matrix.python }} validacion_humana_side_b.py check
       - run: ${{ matrix.python }} generar_figuras_paper.py --check

@@ -475,7 +475,11 @@ def _compare(profile: str, left: str, right: str,representation_name: str, top_k
 def _evaluation_note(real: pd.DataFrame) -> str:
     """No publicar resultados humanos en esta edición, incluso si existen archivos locales."""
     return ("**Evaluación humana:** evidencia retirada de la edición pública. "
-            "No se muestran resultados ni se comparan preferencias A/C sin autorización verificable.")
+            "No se muestran resultados ni se comparan preferencias A/C sin autorización verificable. "
+            "Protocolo futuro: NE (no evaluado), omisión en blanco y fila ausente se distinguen; "
+            "no se imputan ceros. La comparación A/C exige valorar toda la unión de candidatos. "
+            "Los denominadores provienen de asignaciones previas, no de respuestas entregadas. "
+            "Consulta docs/informes/PROTOCOLO_EVALUACION_V022.md.")
 
 
 def _integral_diagnostic():

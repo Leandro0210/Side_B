@@ -104,6 +104,10 @@ En **Auditoría ética → Regresión matemática independiente · 476 posicione
 
 `requirements.txt` conserva los rangos de dependencias directas; `requirements-lock.txt` fija 67 paquetes de referencia Linux y una dependencia condicional de Windows. Usa CPython 3.12 x64; referencia exacta 3.12.16. Desde un entorno virtual nuevo, instala el lock, ejecuta `python -m pip check`, `python side_b_environment.py --check` y la regresión independiente. El parche de Python diferente genera un aviso; `--strict-python` exige el parche exacto. El panel **Auditoría ética → Entorno experimental y versiones congeladas** muestra diferencias sin instalar nada. Consulta [procedimiento y límites](docs/informes/ENTORNO_REPRODUCIBLE_V021.md).
 
+### Protocolo futuro de evaluación humana
+
+La evidencia humana permanece retirada. `validacion_humana_side_b.py` v0.22 distingue valoración 1–5, NE, blanco y fila ausente; usa asignaciones previas y una clave congelada para definir denominadores, y exige la unión A/C completa para comparar pares. No muestra ni incorpora resultados humanos en Gradio. Solo se permite un estudio nuevo, privado y autorizado fuera del repositorio; no se reutilizan relatos retirados. Consulta [protocolo](docs/informes/PROTOCOLO_EVALUACION_V022.md). Comprobación exclusivamente sintética: `python validacion_humana_side_b.py check`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -126,6 +130,7 @@ python side_b_governance.py --check
 python side_b_complaints.py --check
 python side_b_residual_risks.py --check
 python side_b_independent_regression.py --check
+python validacion_humana_side_b.py check
 python generar_figuras_paper.py --check
 ```
 

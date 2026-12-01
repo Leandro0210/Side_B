@@ -13,3 +13,5 @@ No distribuir nuevamente los resultados ni los documentos históricos que los co
 ## Validación futura
 
 La validación humana permanece pendiente. Una eventual reincorporación requeriría autorización verificable, revisión de riesgo de divulgación y evidencia metodológica adecuada. El uso académico local del prototipo no autoriza su despliegue público.
+
+La [metodología futura v0.22](PROTOCOLO_EVALUACION_V022.md) especifica NE, omisiones y denominadores prospectivos; no rehabilita los relatos retirados ni acredita autorización. Las comprobaciones son sintéticas.

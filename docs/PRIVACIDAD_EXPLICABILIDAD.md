@@ -10,6 +10,8 @@
 
 - **Reclamaciones locales:** expedientes estructurados sin identidad del reclamante, contexto opcional de metadatos públicos y justificación técnica minimizada. El registro firmado `data/supervision/reclamaciones.json` está excluido de Git y requiere clave para consultar o escribir. No introducir datos personales ni relatos; no garantiza anonimización de texto libre. Custodia, acceso, retención y eliminación deben acordarse antes de usar casos reales. Ver [protocolo](gobernanza/RECLAMACIONES_V018.md).
 
+- **Protocolo futuro v0.22:** no usar formularios antiguos; asignaciones y clave congelada antes de entrega, NE y omisiones sin imputación, análisis privado fuera del repositorio. Los seudónimos no garantizan anonimato. No publicar siquiera agregados sin autorización y revisión de celdas pequeñas. Véase [protocolo](informes/PROTOCOLO_EVALUACION_V022.md).
+
 ## Explicación fiel de cada recomendación
 
 El ranking compara etiquetas musicales de **artistas** con el perfil seleccionado mediante TF-IDF y similitud coseno. El score suma:

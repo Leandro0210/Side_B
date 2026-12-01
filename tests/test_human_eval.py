@@ -33,10 +33,11 @@ class TestHumanEval(unittest.TestCase):
             h.write_csv(out/'ratings'/'P02.csv',h.RATING_FIELDS,[
                 {'participant_id':'P02','profile':'pop','item_id':'SB01','relevance_1_5':'3',
                  'notes':'[ETIQUETA] valor de demostracion'}])
+            h.write_assignments(out,h.read_csv(out/'private'/'evaluation_key.csv'),{'P02':['pop']})
             with self.assertRaisesRegex(ValueError,'procedencia'):
                 h.analyze(SimpleNamespace(out=str(out)))
 
-    def test_blank_notes_are_allowed_in_real_mode(self):
+    def test_blank_notes_are_allowed_in_synthetic_fixture(self):
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
@@ -46,7 +47,8 @@ class TestHumanEval(unittest.TestCase):
             h.write_csv(out/'ratings'/'P01.csv',h.RATING_FIELDS,[
                 {'participant_id':'P01','profile':'pop','item_id':'SB01',
                  'relevance_1_5':'4','notes':None}])
-            h.analyze(SimpleNamespace(out=str(out),simulated=False))
+            h.write_assignments(out,h.read_csv(out/'private'/'evaluation_key.csv'),{'P01':['pop']})
+            h.analyze(SimpleNamespace(out=str(out)))
             self.assertTrue((out/'analysis'/'summary_by_profile.csv').exists())
 
     def test_real_file_integrity(self):
