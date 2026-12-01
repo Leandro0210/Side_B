@@ -823,7 +823,9 @@ def create_app():
                     complaint_category=gr.Dropdown(list(CATEGORIES),value=list(CATEGORIES)[0],label="Categoría")
                     with gr.Row():
                         complaint_profile=gr.Dropdown([CONTEXT_NONE,*ENGINE.profiles],value=CONTEXT_NONE,label="Perfil")
-                        complaint_rep=gr.Dropdown([CONTEXT_NONE,*REPRESENTATIONS.values()],value=CONTEXT_NONE,label="Representación")
+                        complaint_rep=gr.Dropdown([(CONTEXT_NONE,CONTEXT_NONE)]+
+                            [(REPRESENTATION_LABELS[mode],mode) for mode in REPRESENTATIONS.values()],
+                            value=CONTEXT_NONE,label="Representación de la reclamación (opcional)")
                         complaint_policy=gr.Dropdown([CONTEXT_NONE,*POLICIES],value=CONTEXT_NONE,label="Política")
                     complaint_artist=gr.Dropdown([(CONTEXT_NONE,CONTEXT_NONE)]+
                         [(str(r.artist_name),str(r.artist_mbid)) for r in ENGINE.catalog.itertuples(index=False)],

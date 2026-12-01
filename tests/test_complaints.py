@@ -72,7 +72,10 @@ class ComplaintTests(unittest.TestCase):
         self.action(cid,"Iniciar revisión")
         with self.assertRaises(ValueError): self.action(cid,"Resolver")
         with self.assertRaises(ValueError): self.action(cid,"Escalar",OUTCOMES[0])
-        with self.assertRaises(ValueError): self.action(cid,"Resolver",OUTCOMES[0],token="wrong")
+        before=self.path.read_bytes()
+        with self.assertRaisesRegex(PermissionError,"Clave de supervisión incorrecta"):
+            self.action(cid,"Resolver",OUTCOMES[0],token="wrong")
+        self.assertEqual(before,self.path.read_bytes())
         self.assertEqual(len(self.store.history(TOKEN)),2)
 
     def test_input_minimization_and_context(self):

@@ -25,6 +25,14 @@ class RepresentationPresentationTests(unittest.TestCase):
                     "Representación del resultado histórico")]
         self.assertEqual(len(choices), 5)
         self.assertTrue(all(c["value"] == ORIGINAL for c in choices))
+        # El contexto de reclamación no debe inventar una representación.
+        complaint = [c["props"] for c in app.config["components"]
+                     if c.get("type") == "dropdown" and c.get("props", {}).get("label") ==
+                     "Representación de la reclamación (opcional)"]
+        self.assertEqual(len(complaint), 1)
+        self.assertEqual(complaint[0]["value"], "Sin especificar")
+        self.assertEqual({value for _, value in complaint[0]["choices"]},
+                         {"Sin especificar", *REPRESENTATIONS.values()})
 
     def test_both_cards_and_historical_chart(self):
         for name, total, a, c, reduction, label in (
