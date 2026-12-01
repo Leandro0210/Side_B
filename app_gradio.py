@@ -263,7 +263,7 @@ def _policy_comparison_view(representation_name: str, criterion: str):
           "**Análisis multicriterio:** no dominadas = "+
           ", ".join(r["policy"][0] for r in rows if r["pareto_optimal"]=="true")+
           ". Una política dominada es igual o peor en los cinco objetivos elegidos y peor en al menos uno "
-          "respecto a otra. No se asignan pesos ni se elige automáticamente una política; "
+          "respecto a otra. No se asignan pesos y no se elige automáticamente una política; "
           "la frontera depende de los objetivos seleccionados. ")
     return fig,table,note
 
