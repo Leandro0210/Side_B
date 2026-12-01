@@ -80,6 +80,10 @@ En **Auditoría ética → Comparación de políticas según criterios de equida
 
 Reproducción: `python side_b_policy_comparison.py --check`.
 
+### Explicabilidad individual del efecto de los cupos
+
+En **Auditoría ética → Explicabilidad individual del efecto de los cupos**, selecciona representación, perfil, A/B o C/D, Top-K y artista (también no elegibles). Se comparan posiciones y puntuación compartida, ocupación previa del tercil, primera pasada y recuperación por relajación. Las trazas son de solo lectura, sin bloqueos locales. Consulta [metodología](docs/informes/EXPLICABILIDAD_CUPOS_V016.md). Reproducción: `python side_b_cap_explanation.py --check`. Para exportar los registros, añade `--out` con un directorio fuera del repositorio.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -95,6 +99,7 @@ python side_b_rubric_review.py
 python side_b_weighted_exposure.py --check
 python side_b_distributive_distance.py --check
 python side_b_policy_comparison.py --check
+python side_b_cap_explanation.py --check
 python generar_figuras_paper.py --check
 ```
 

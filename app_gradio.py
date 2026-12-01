@@ -23,6 +23,7 @@ from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
 from side_b_weighted_exposure import calculate as calculate_weighted_exposure
 from side_b_distributive_distance import calculate as calculate_distributive_distance
 from side_b_policy_comparison import (calculate as calculate_policy_comparison, CRITERIA, winners, GOVERNANCE)
+from side_b_cap_explanation import compare as compare_caps, explain as explain_cap
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -266,6 +267,54 @@ def _policy_comparison_view(representation_name: str, criterion: str):
           "respecto a otra. No se asignan pesos y no se elige automáticamente una política; "
           "la frontera depende de los objetivos seleccionados. ")
     return fig,table,note
+
+
+def _cap_choices(representation_name, profile, pair, k):
+    rows,_ = compare_caps(ENGINE,profile,REPRESENTATIONS[representation_name],pair,int(k))
+    order={"excluido":0,"incorporado":1,"desciende":2,"asciende":3,"sin_cambio":4,
+           "fuera_de_ambos":5,"no_elegible":6}
+    rows.sort(key=lambda r:(order[r["effect"]],r["artist_name"],r["artist_mbid"]))
+    return [(f"{r['artist_name']} · {r['effect'].replace('_',' ')}",r["artist_mbid"]) for r in rows]
+
+
+def _cap_view(representation_name,profile,pair,k,artist_id):
+    rows,meta=compare_caps(ENGINE,profile,REPRESENTATIONS[representation_name],pair,int(k))
+    row=next((r for r in rows if r["artist_mbid"]==artist_id),None)
+    if row is None:
+        return "Selecciona un artista válido para esta consulta.",pd.DataFrame()
+    def pos(p):
+        return f"#{p}" if p is not None else "Fuera del ranking"
+    score=f"{row['score']:.6f}" if row["score"] is not None else "No calculada para selección (no elegible)"
+    text=(f"### {escape(row['artist_name'])}\n\n"
+          f"**{_representation_label(representation_name)} · {escape(profile)} · Top-{int(k)}.** "
+          f"Peso de popularidad fijo: {meta['weight']:.0%}. "
+          f"**{pair[0]} (sin cupo):** {pos(row['position_without'])}. "
+          f"**{pair[1]} (con cupo):** {pos(row['position_with'])}.\n\n"
+          f"**Tercil:** {GROUP_LABELS[row['group']]}. **Puntuación compartida:** {score}. "
+          f"**Efecto:** {row['effect'].replace('_',' ')}.\n\n"
+          f"**Límite inicial:** {meta['initial_cap']} por tercil; {meta['eligible_total']} elegibles. "
+          f"Primera pasada: {meta['first_pass_selected']}/{meta['target']} puestos posibles. "
+          f"**Relajación:** {'sí' if meta['relaxed'] else 'no'}.\n\n"
+          +explain_cap(row,meta)+"\n\n"
+          "Comparación algorítmica de solo lectura; sin bloqueos de supervisión. "
+          "No demuestra preferencias humanas ni justicia individual.")
+    table=pd.DataFrame([{
+        "Artista":r["artist_name"],"Tercil":GROUP_LABELS[r["group"]],
+        "Puesto por puntuación":r["score_rank"],"Sin cupo":r["position_without"],
+        "Con cupo":r["position_with"],"Primera pasada":r["first_pass"].replace("_"," "),
+        "Ocupación previa de su tercil":r["group_count_before"],
+        "Segunda pasada":r["second_pass"].replace("_"," "),
+        "Ocupación antes de recuperar":r["relaxation_count_before"],
+        "Efecto":r["effect"].replace("_"," "),
+    } for r in sorted(rows,key=lambda r:(r["score_rank"] is None,r["score_rank"] or 0,r["artist_name"]))])
+    return text,table
+
+
+def _cap_reset(representation_name,profile,pair,k):
+    choices=_cap_choices(representation_name,profile,pair,k)
+    selected=choices[0][1] if choices else None
+    note,table=_cap_view(representation_name,profile,pair,k,selected)
+    return gr.Dropdown(choices=choices,value=selected),note,table
 
 
 def _audit_cards(representation_name: str) -> str:
@@ -614,6 +663,26 @@ def create_app():
                     audit_rep.change(_policy_comparison_view,policy_inputs,policy_outputs)
                     criteria_choice.change(_policy_comparison_view,policy_inputs,policy_outputs)
                     gr.Markdown("**¿Quién tiene legitimidad para decidir?** "+GOVERNANCE)
+                with gr.Accordion("Explicabilidad individual del efecto de los cupos",open=False):
+                    gr.Markdown("Compara A/B (25 %) o C/D (5 %) sin cambiar puntuaciones ni candidatos. "
+                                "La traza reconstruye las dos pasadas y se contrasta con el motor original. "
+                                "No se aplican bloqueos de supervisión.")
+                    with gr.Row():
+                        cap_profile=gr.Dropdown(PROFILE_OPTIONS,value="electronic",label="Perfil para analizar cupos")
+                        cap_pair=gr.Radio([("A frente a B (25 %)","AB"),("C frente a D (5 %)","CD")],
+                                          value="AB",label="Políticas de igual peso")
+                        cap_k=gr.Slider(3,15,step=1,value=10,label="Top-K para analizar cupos")
+                    cap_initial=_cap_choices(REPRESENTATION,"electronic","AB",10)
+                    cap_artist=gr.Dropdown(cap_initial,value=cap_initial[0][1],label="Artista (incluye no elegibles)")
+                    cap_initial_view=_cap_view(REPRESENTATION,"electronic","AB",10,cap_initial[0][1])
+                    cap_note=gr.Markdown(value=cap_initial_view[0])
+                    with gr.Accordion("Traza completa de selección",open=False):
+                        cap_table=gr.Dataframe(value=cap_initial_view[1],interactive=False,
+                                               label="Trazabilidad del cupo por artista")
+                    cap_inputs=[audit_rep,cap_profile,cap_pair,cap_k]
+                    for control in cap_inputs:
+                        control.change(_cap_reset,cap_inputs,[cap_artist,cap_note,cap_table])
+                    cap_artist.change(_cap_view,[*cap_inputs,cap_artist],[cap_note,cap_table])
                 with gr.Accordion("Calidad del catálogo · canciones ilustrativas",open=False):
                     overview=ENGINE.illustration_audit
                     no_song=int((overview["display_quality"]=="sin_ejemplo").sum())
