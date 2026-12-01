@@ -51,6 +51,17 @@ Abrir **http://127.0.0.1:7860**. Detener con Ctrl+C. No activar el acceso públi
 2. En **Comparar algoritmos**, comparar A (25 % de popularidad) y C (5 %); consultar la distribución por terciles y la similitud de etiquetas. Explorar también B y D.
 3. En **Auditoría ética**, revisar robustez, privacidad, riesgos y validación integral. La supervisión es de solo lectura salvo que se configure una clave local; su procedimiento está en [controles de seguridad](docs/informes/CONTROLES_ETICOS_SEGURIDAD.md).
 
+### Representaciones: reproducir el artículo y la robustez
+
+La interfaz inicia con **Artista + etiqueta de muestreo (paper)**. En **Auditoría ética**, cambia el selector de representación histórica: las tarjetas y el gráfico se actualizan juntos y la tabla comparativa conserva los dos escenarios. El agregado usa seis consultas fijas, Top-10 y no aplica bloqueos de supervisión.
+
+| Representación | A: tercil alto | C: tercil alto | Reducción (pp) |
+|---|---:|---:|---:|
+| Artista + etiqueta de muestreo (paper) | 36/60 (60,00 %) | 18/60 (30,00 %) | 30,00 |
+| Solo etiquetas del artista (robustez) | 34/59 (57,63 %) | 18/59 (30,51 %) | 27,12 |
+
+La etiqueta de muestreo participa en el vector TF-IDF del primer modo, no verifica el género de la canción. Al retirarla, cambia la elegibilidad: en el perfil latino quedan nueve candidatos, sin relleno artificial. En Descubrir música y Comparar algoritmos se rotulan la representación, el perfil y el Top-K; cada pestaña mantiene su propio selector. Las listas de descubrimiento pueden aplicar decisiones locales, mientras la comparación experimental no las aplica. Fuente: [robustez histórica](data/robustez_v0_2/robustness_overall.csv).
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:

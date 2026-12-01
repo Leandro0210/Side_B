@@ -24,7 +24,26 @@ from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
 POL_A, POL_B, POL_C, POL_D = list(POLICIES)
-REPRESENTATION = list(REPRESENTATIONS)[0]  # Solo etiquetas del artista
+REPRESENTATION = next(label for label, mode in REPRESENTATIONS.items() if mode == "with_sampling")
+REPRESENTATION_LABELS = {
+    "with_sampling": "Artista + etiqueta de muestreo (paper)",
+    "artist_only": "Solo etiquetas del artista (robustez)",
+}
+REPRESENTATION_CSV = {
+    "with_sampling": "original_con_muestreo",
+    "artist_only": "solo_etiquetas_artista",
+}
+REPRESENTATION_CHOICES = [(REPRESENTATION_LABELS[mode], label)
+                          for label, mode in REPRESENTATIONS.items()]
+
+def _representation_label(name: str) -> str:
+    return REPRESENTATION_LABELS[REPRESENTATIONS[name]]
+
+def _representation_context(name: str) -> str:
+    if REPRESENTATIONS[name] == "with_sampling":
+        return "Vector TF-IDF: etiquetas del artista y etiqueta de muestreo; esta última no valida el género de la canción."
+    return "Vector TF-IDF: solo etiquetas del artista, sin etiqueta de muestreo; la lista de candidatos puede cambiar."
+
 PROFILE_OPTIONS = [(name.title() if name != "hip hop" else "Hip-hop", name) for name in ENGINE.profiles]
 
 GROUP_COLORS = {"low_observed": "#159d85", "medium_observed": "#ca922f", "high_observed": "#8671c6"}
@@ -67,10 +86,11 @@ def _policy_simple(label: str) -> str:
     return POL_A if label == "Priorizar artistas conocidos" else POL_C
 
 
-def _exposure_figure(ranked: pd.DataFrame, pool: pd.DataFrame):
+def _exposure_figure(ranked: pd.DataFrame, pool: pd.DataFrame, context: str):
     fig, ax = plt.subplots(figsize=(7.2, 3.3), layout="constrained")
     if ranked.empty:
         ax.text(.5,.5,"No hay candidatos para este estilo",ha="center",va="center");ax.axis("off")
+        ax.set_title(context, fontsize=10)
         return fig
     x = np.arange(3)
     take = [int((ranked.pop_group == g).sum()) for g in GROUPS]
@@ -79,35 +99,82 @@ def _exposure_figure(ranked: pd.DataFrame, pool: pd.DataFrame):
     ax.bar(x+.19, take, .35, color=[GROUP_COLORS[g] for g in GROUPS], label="Recomendados")
     ax.set_xticks(x,["Baja","Media","Alta"])
     ax.set_ylabel("Artistas")
-    ax.set_title("¿A quién está mostrando el algoritmo?",fontsize=12)
+    ax.set_title("¿A quién está mostrando el algoritmo?\n" + context,fontsize=11)
     ax.legend(frameon=False,fontsize=9);ax.spines[['top','right']].set_visible(False)
     return fig
 
 
-def _comparison_figure(frame: pd.DataFrame):
+def _comparison_figure(frame: pd.DataFrame, context: str):
     fig, ax = plt.subplots(figsize=(7.4, 3.35), layout="constrained")
     if frame.empty:
-        ax.axis("off"); return fig
+        ax.axis("off"); ax.set_title(context, fontsize=10); return fig
     policies=list(dict.fromkeys(frame["Política"].tolist()))
     x=np.arange(3)
     for j, pol in enumerate(policies):
         numbers=[int(frame.loc[(frame["Política"]==pol)&(frame["Popularidad"]==GROUP_LABELS[g]),"Apariciones"].sum()) for g in GROUPS]
         ax.bar(x+(-.19 if j==0 else .19),numbers,.36,label=f"Modelo {pol}")
     ax.set_xticks(x,["Baja","Media","Alta"]);ax.set_ylabel("Recomendaciones")
-    ax.set_title("Exposición por nivel de popularidad",fontsize=12)
+    ax.set_title("Puestos por nivel de popularidad\n" + context,fontsize=11)
     ax.legend(frameon=False,fontsize=9);ax.spines[['top','right']].set_visible(False)
     return fig
 
 
-def _overall_figure():
-    data=ENGINE.simple_audit()
+def _overall_data(representation_name: str) -> pd.DataFrame:
+    """Resultados históricos de robustez, sin recomputar ni aplicar bloqueos."""
+    source = pd.read_csv(ROOT / "data/robustez_v0_2/robustness_overall.csv")
+    key = REPRESENTATION_CSV[REPRESENTATIONS[representation_name]]
+    data = source.loc[source.representation == key].copy()
+    if len(data) != 4 or set(data.policy.str.split("_").str[0]) != set("ABCD"):
+        raise ValueError("Faltan políticas históricas para la representación")
+    if not (data[[f"positions_{g}" for g in GROUPS]].sum(axis=1) == data.total_positions).all():
+        raise ValueError("Conteos históricos incoherentes")
+    return data.sort_values("policy").reset_index(drop=True)
+
+
+def _audit_cards(representation_name: str) -> str:
+    data = _overall_data(representation_name).set_index("policy")
+    cards = []
+    shares = []
+    for code in ("A", "C"):
+        row = data.loc[data.index.str.startswith(code + "_")].iloc[0]
+        high, total = int(row.positions_high_observed), int(row.total_positions)
+        pct = 100 * high / total
+        shares.append(pct)
+        cards.append(f"<div class='sb-stat'><small>Modelo {code} · popularidad alta</small>"
+                     f"<strong>{high}/{total}</strong><small>{pct:.2f} % de los puestos</small></div>")
+    cards.append(f"<div class='sb-stat'><small>Reducción A → C</small>"
+                 f"<strong>{shares[0]-shares[1]:.2f}</strong><small>puntos porcentuales</small></div>")
+    label = escape(_representation_label(representation_name))
+    return (f"<div class='sb-section-title'>{label}</div>"
+            "<div class='sb-summary-grid'>" + "".join(cards) + "</div>"
+            "<div class='sb-footnote'>Seis consultas fijas · Top-10 · sin decisiones de supervisión.</div>")
+
+
+def _audit_both_scenarios() -> str:
+    lines = ["| Representación | A: tercil alto | C: tercil alto | Reducción (pp) |",
+             "|---|---:|---:|---:|"]
+    for name in (REPRESENTATION, next(n for n, m in REPRESENTATIONS.items() if m == "artist_only")):
+        data = _overall_data(name)
+        a = data.loc[data.policy.str.startswith("A_")].iloc[0]
+        c = data.loc[data.policy.str.startswith("C_")].iloc[0]
+        ap = 100 * a.positions_high_observed / a.total_positions
+        cp = 100 * c.positions_high_observed / c.total_positions
+        lines.append(f"| {_representation_label(name)} | {a.positions_high_observed}/{a.total_positions} ({ap:.2f} %) | "
+                     f"{c.positions_high_observed}/{c.total_positions} ({cp:.2f} %) | {ap-cp:.2f} |")
+    lines.append("\nEn el modo de robustez, el perfil latino tiene nueve candidatos elegibles; "
+                 "por eso se obtienen 59 puestos por política, en lugar de 60. No son muestras idénticas.")
+    return "\n".join(lines)
+
+
+def _overall_figure(representation_name: str):
+    data = _overall_data(representation_name)
     fig,ax=plt.subplots(figsize=(8,3.45),layout="constrained")
     x=np.arange(len(data));width=.24
     for j, group in enumerate(GROUPS):
         ax.bar(x+(j-1)*width, data[f"positions_{group}"].astype(float).to_numpy(),width,
                color=GROUP_COLORS[group],label=GROUP_LABELS[group])
     ax.set_xticks(x,[str(p).split("_")[0] for p in data.policy]);ax.set_ylabel("Posiciones en Top-10")
-    ax.set_title("Resultados de las cuatro políticas (6 perfiles)",fontsize=12)
+    ax.set_title("Cuatro políticas · seis perfiles · Top-10\n" + _representation_label(representation_name),fontsize=11)
     ax.legend(ncol=3,frameon=False,fontsize=9);ax.spines[['top','right']].set_visible(False)
     return fig
 
@@ -133,19 +200,24 @@ def _discover(profile: str, preference: str, representation_name: str, top_k: in
     policy = _policy_simple(preference)
     representation=REPRESENTATIONS[representation_name]
     ranked,pool,relaxed=ENGINE.recommendations(profile,policy,representation,int(top_k),apply_review_blocks=True)
+    context = f"{_representation_label(representation_name)} · {profile} · Top-{int(top_k)} · {policy.split(chr(32))[0]}"
     if ranked.empty:
-        return "<div class='sb-artist'>No se encontraron artistas compatibles con este estilo.</div>", "No hay recomendaciones para este filtro.", _exposure_figure(ranked,pool),gr.Dropdown(choices=[],value=None)
+        return "<div class='sb-artist'>No se encontraron artistas compatibles con este estilo.</div>", f"**{context}**. No hay recomendaciones para este filtro.", _exposure_figure(ranked,pool,context),gr.Dropdown(choices=[],value=None)
     cards="<div class='sb-cards'>"+"".join(_card_html(r) for _,r in ranked.iterrows())+"</div>"
     names={"Priorizar artistas conocidos":"Modelo A · da más peso a la popularidad",
            "Descubrir música menos conocida":"Modelo C · reduce el peso de la popularidad"}
-    info=(f"**{len(ranked)} artistas recomendados** de {len(pool)} compatibles. "
+    info=(f"**{context}** · {len(ranked)} artistas recomendados de {len(pool)} compatibles. "
           f"{names[preference]}. Las canciones son ejemplos del catálogo, no una garantía del género ni de escucha verificada.")
     if len(ranked)<top_k:
         info+=f" Solo existen {len(pool)} candidatos compatibles: no rellenamos la lista artificialmente."
     if relaxed:
         info+=" Se relajó el límite por grupo al generar la lista."
     choices=[(f"#{int(r.position)} {r.artist_name}",str(r.artist_mbid)) for _,r in ranked.iterrows()]
-    return cards,info,_exposure_figure(ranked,pool),gr.Dropdown(choices=choices,value=choices[0][1])
+    return cards,info,_exposure_figure(ranked,pool,context),gr.Dropdown(choices=choices,value=choices[0][1])
+
+
+def _discover_view(profile, preference, representation_name, top_k):
+    return (*_discover(profile, preference, representation_name, top_k), "")
 
 
 def _explain(profile: str, preference: str, representation_name: str, top_k: int, artist_id: str):
@@ -162,6 +234,7 @@ def _explain(profile: str, preference: str, representation_name: str, top_k: int
     song=escape(shown["display_example"])
     changed=" Se conservó el registro original del experimento." if shown["example_changed"] else ""
     return (f"### {escape(item['artist_name'])} · Puesto #{item['rank']}\n\n"
+            f"**Representación:** {_representation_label(representation_name)}. {_representation_context(representation_name)}\n\n"
             f"**Coincidencia con el perfil {escape(profile)}:** {tags}.\n\n"
             f"**Desglose de puntuación:** similitud {item['similarity']:.4f} × "
             f"{item['similarity_weight']:.0%} = {item['similarity_contribution']:.4f}; "
@@ -173,30 +246,37 @@ def _explain(profile: str, preference: str, representation_name: str, top_k: int
             f"{'El tope se relajó por falta de candidatos. ' if item['cap_relaxed'] else ''}\n\n"
             f"**Ejemplo visible del catálogo:** {song}. Estado: `{shown['display_quality']}`. "
             f"Nota de calidad: {note}.{changed} "
-            "La similitud se calcula con etiquetas **del artista**, no con audio ni gustos comprobados.\n\n"
+            "La similitud no se calcula con audio ni gustos comprobados.\n\n"
             f"*{item['note']}*")
 
 
 def _compare(profile: str, left: str, right: str,representation_name: str, top_k: int):
     m,t,detail,note=ENGINE.group_comparison(profile,left,right,REPRESENTATIONS[representation_name],int(top_k))
     names={left:left.split(" · ")[0],right:right.split(" · ")[0]}
+    context = f"{_representation_label(representation_name)} · {profile} · Top-{int(top_k)}"
     blocks=[]
     for idx,pol in enumerate((left,right)):
         code=names[pol]
         counts={g:int(m.loc[(m['Política']==code)&(m['Popularidad']==GROUP_LABELS[g]),'Apariciones'].sum()) for g in GROUPS}
         score=t.iloc[0]["Similitud A" if idx==0 else "Similitud B"]
+        actual_n=int(t.iloc[0]["Recomendaciones A" if idx==0 else "Recomendaciones B"])
         blocks.append(f"<div class='sb-stat'><small>Modelo {escape(code)}</small>"
-                      f"<strong>{counts[GROUPS[0]]} <span style='font-size:.75rem'>/ {int(top_k)}</span></strong>"
+                      f"<strong>{counts[GROUPS[0]]} <span style='font-size:.75rem'>/ {actual_n}</span></strong>"
                       f"<small>Artistas de popularidad baja · similitud {score}</small></div>")
     available=int(t.iloc[0].Elegibles)
     center=f"<div class='sb-stat'><small>Mismo conjunto de candidatos</small><strong>{available}</strong><small>Artistas compatibles con {escape(profile)}</small></div>"
     summary="<div class='sb-summary-grid'>"+blocks[0]+blocks[1]+center+"</div>"
-    explanation=("**Cómo leerlo:** los dos modelos parten de los mismos artistas elegibles. "
+    explanation=(f"**{context} · {names[left]} frente a {names[right]}**. "
+                 "**Cómo leerlo:** los dos modelos parten de los mismos artistas elegibles. "
                  "La gráfica compara cuántas posiciones recibieron los grupos de popularidad baja, media y alta. "
                  "Eso mide exposición, **no demuestra por sí solo justicia ni preferencias reales**.")
     if available<top_k:
         explanation+=f" En este perfil solo hay **{available} candidatos** para {top_k} posiciones."
-    return summary,_comparison_figure(m),explanation,m,detail
+    for frame in (m,detail):
+        frame.insert(0,"Representación",_representation_label(representation_name))
+        frame.insert(1,"Perfil",profile)
+        frame.insert(2,"Top-K solicitado",int(top_k))
+    return summary,_comparison_figure(m,context),explanation,m,detail
 
 
 def _evaluation_note(real: pd.DataFrame) -> str:
@@ -256,9 +336,11 @@ def _risk_diagnostic():
 
 def _robustness(profile,representation_name):
     source=pd.read_csv(ROOT / "data" / "robustez_v0_2" / "robustness_by_profile.csv")
-    representation="solo_etiquetas_artista" if REPRESENTATIONS[representation_name]=="artist_only" else "original_con_muestreo"
+    representation=REPRESENTATION_CSV[REPRESENTATIONS[representation_name]]
     filtered=source.loc[(source.profile==profile)&(source.representation==representation)].copy()
     return pd.DataFrame({
+        "Representación":_representation_label(representation_name),
+        "Perfil":profile,
         "Modelo":filtered.policy.str.split('_').str[0],
         "Elegibles":filtered.eligible_total,
         "Recomendaciones":filtered.recommended_n,
@@ -289,7 +371,7 @@ def create_app():
                     mode=gr.Radio(["Descubrir música menos conocida","Priorizar artistas conocidos"],
                                   value="Descubrir música menos conocida",label="¿Cómo quieres explorar?",scale=3)
                 with gr.Accordion("Opciones avanzadas",open=False):
-                    repr1=gr.Dropdown(list(REPRESENTATIONS),value=REPRESENTATION,label="Origen de etiquetas")
+                    repr1=gr.Dropdown(REPRESENTATION_CHOICES,value=REPRESENTATION,label="Origen de etiquetas")
                     top1=gr.Slider(3,15,step=1,value=10,label="Cantidad de artistas")
                 discover_button=gr.Button("Ver recomendaciones",variant="primary")
                 discover_note=gr.Markdown()
@@ -302,10 +384,13 @@ def create_app():
                 with gr.Accordion("Ver datos de exposición",open=False):
                     chart_discover=gr.Plot()
                     gr.Markdown("**Baja, media y alta** son niveles *relativos* de popularidad dentro de nuestra muestra; no categorías de talento ni de artistas emergentes.")
-                discover_button.click(_discover,[genre,mode,repr1,top1],
-                                      [artist_cards,discover_note,chart_discover,selected])
+                discover_inputs=[genre,mode,repr1,top1]
+                discover_outputs=[artist_cards,discover_note,chart_discover,selected,explanation]
+                discover_button.click(_discover_view,discover_inputs,discover_outputs)
+                for control in discover_inputs:
+                    control.change(_discover_view,discover_inputs,discover_outputs)
                 explain_button.click(_explain,[genre,mode,repr1,top1,selected],explanation)
-                app.load(_discover,[genre,mode,repr1,top1],[artist_cards,discover_note,chart_discover,selected])
+                app.load(_discover_view,discover_inputs,discover_outputs)
 
             with gr.Tab("⚖️ Comparar algoritmos"):
                 gr.Markdown("### ¿Qué cambia cuando la IA presta menos atención a la fama?\nCompara **A** (más peso de popularidad) con **C** (menos peso de popularidad).")
@@ -315,7 +400,7 @@ def create_app():
                         left=gr.Dropdown(list(POLICIES),value=POL_A,label="Primer modelo")
                         right=gr.Dropdown(list(POLICIES),value=POL_C,label="Segundo modelo")
                     with gr.Row():
-                        repr2=gr.Dropdown(list(REPRESENTATIONS),value=REPRESENTATION,label="Origen de etiquetas")
+                        repr2=gr.Dropdown(REPRESENTATION_CHOICES,value=REPRESENTATION,label="Origen de etiquetas")
                         top2=gr.Slider(3,15,step=1,value=10,label="Cantidad de artistas")
                 cmp_button=gr.Button("Comparar modelos",variant="primary")
                 cmp_summary=gr.HTML()
@@ -324,19 +409,24 @@ def create_app():
                 with gr.Accordion("Ver tablas y resultados individuales",open=False):
                     compare_table=gr.Dataframe(label="Conteos de exposición",interactive=False)
                     compare_detail=gr.Dataframe(label="Listas que produjo cada modelo",interactive=False)
-                cmp_button.click(_compare,[cmp_genre,left,right,repr2,top2],
-                                 [cmp_summary,cmp_chart,cmp_note,compare_table,compare_detail])
-                app.load(_compare,[cmp_genre,left,right,repr2,top2],
-                         [cmp_summary,cmp_chart,cmp_note,compare_table,compare_detail])
+                compare_inputs=[cmp_genre,left,right,repr2,top2]
+                compare_outputs=[cmp_summary,cmp_chart,cmp_note,compare_table,compare_detail]
+                cmp_button.click(_compare,compare_inputs,compare_outputs)
+                for control in compare_inputs:
+                    control.change(_compare,compare_inputs,compare_outputs)
+                app.load(_compare,compare_inputs,compare_outputs)
 
             with gr.Tab("🔎 Auditoría ética"):
                 gr.Markdown("### Lo que SIDE B ha descubierto\nAnalizamos si la popularidad determina quién aparece en las recomendaciones.")
-                gr.HTML("""<div class='sb-summary-grid'>
-                    <div class='sb-stat'><small>Catálogo experimental</small><strong>72</strong><small>artistas de 6 grupos musicales</small></div>
-                    <div class='sb-stat'><small>Modelo A · popularidad alta</small><strong>36/60</strong><small>posiciones en los seis perfiles</small></div>
-                    <div class='sb-stat'><small>Modelo C · popularidad alta</small><strong>18/60</strong><small>posiciones en los seis perfiles</small></div>
-                </div>""")
-                gr.Plot(value=_overall_figure())
+                gr.Markdown("**Catálogo experimental:** 72 artistas, seis perfiles musicales. "
+                            "Los resultados históricos de esta sección son independientes de los filtros de otras pestañas.")
+                audit_rep=gr.Radio(REPRESENTATION_CHOICES,value=REPRESENTATION,label="Representación del resultado histórico")
+                audit_cards=gr.HTML(value=_audit_cards(REPRESENTATION))
+                audit_plot=gr.Plot(value=_overall_figure(REPRESENTATION))
+                audit_rep.change(lambda name: (_audit_cards(name), _overall_figure(name)),
+                                 audit_rep,[audit_cards,audit_plot])
+                gr.Markdown("**Comparación de las dos representaciones:**")
+                gr.Markdown(_audit_both_scenarios())
                 gr.Markdown("**Qué significa:** al reducir el peso de popularidad cambió la exposición en esta muestra. "
                             "**Qué NO significa:** que el modelo C sea definitivamente justo o que los oyentes lo prefieran. "
                             "Los perfiles son categorías musicales, no personas reales.")
@@ -374,7 +464,7 @@ def create_app():
                     with gr.Row():
                         supervisor_genre=gr.Dropdown(PROFILE_OPTIONS,value="rock",label="Estilo musical")
                         supervisor_model=gr.Dropdown(list(POLICIES),value=POL_C,label="Modelo")
-                    supervisor_rep=gr.Dropdown(list(REPRESENTATIONS),value=REPRESENTATION,label="Etiquetas")
+                    supervisor_rep=gr.Dropdown(REPRESENTATION_CHOICES,value=REPRESENTATION,label="Etiquetas")
                     supervisor_artist=gr.Dropdown(label="Artista elegible")
                     supervisor_genre.change(_eligible_dropdown,[supervisor_genre,supervisor_rep,supervisor_model],supervisor_artist)
                     supervisor_rep.change(_eligible_dropdown,[supervisor_genre,supervisor_rep,supervisor_model],supervisor_artist)
@@ -405,10 +495,13 @@ def create_app():
                                 "La métrica de similitud no es una valoración de personas.")
                     with gr.Row():
                         robust_genre=gr.Dropdown(PROFILE_OPTIONS,value="latin",label="Perfil")
-                        robust_repr=gr.Dropdown(list(REPRESENTATIONS),value=REPRESENTATION,label="Representación")
+                        robust_repr=gr.Dropdown(REPRESENTATION_CHOICES,value=REPRESENTATION,label="Representación")
                     robust_btn=gr.Button("Ver robustez del perfil")
                     robust_table=gr.Dataframe(interactive=False)
                     robust_btn.click(_robustness,[robust_genre,robust_repr],robust_table)
+                    robust_genre.change(_robustness,[robust_genre,robust_repr],robust_table)
+                    robust_repr.change(_robustness,[robust_genre,robust_repr],robust_table)
+                    app.load(_robustness,[robust_genre,robust_repr],robust_table)
                     gr.Markdown("Las etiquetas de las grabaciones faltan a menudo y se usan las de artista como respaldo. "
                                 "En el perfil latino puede haber solo nueve candidatos; no agregamos recomendaciones inexistentes.")
                 with gr.Accordion("Privacidad, riesgos y límites del proyecto",open=False):
