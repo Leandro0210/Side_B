@@ -96,6 +96,10 @@ En **Auditoría ética → Reclamaciones y escalamiento**, el supervisor local r
 
 En **Auditoría ética → Privacidad, riesgos y límites del proyecto**, consulta la comparación inicial/residual y selecciona un riesgo para ver sus criterios de cierre. La referencia residual mantiene provisionalmente las prioridades iniciales: 11 abiertos, 5 altos, 22 criterios pendientes; no hay reducción cuantificada ni aceptación automática. Consulta [evaluación residual](docs/informes/RIESGOS_RESIDUALES_V019.md). Reproducción: `python side_b_residual_risks.py --check`.
 
+### Regresión matemática independiente
+
+En **Auditoría ética → Regresión matemática independiente · 476 posiciones**, ejecuta una reconstrucción con Python estándar de las dos representaciones y cuatro políticas. Se contrastan 48 escenarios, 476 posiciones, identidades, similitudes, scores, elegibilidad, terciles y relajación; el cotejo posterior con el motor incluye 992 candidatos elegibles (eventos consulta/política). No se modifican los archivos históricos. Consulta [metodología](docs/informes/REGRESION_INDEPENDIENTE_V020.md). Comando: `python side_b_independent_regression.py --check`; para exportar añade `--out ../side_b_regresion`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -115,6 +119,7 @@ python side_b_cap_explanation.py --check
 python side_b_governance.py --check
 python side_b_complaints.py --check
 python side_b_residual_risks.py --check
+python side_b_independent_regression.py --check
 python generar_figuras_paper.py --check
 ```
 

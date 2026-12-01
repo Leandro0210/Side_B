@@ -28,6 +28,7 @@ from side_b_policy_comparison import (calculate as calculate_policy_comparison, 
 from side_b_cap_explanation import compare as compare_caps, explain as explain_cap
 from side_b_governance import load as load_governance, validate as validate_governance
 from side_b_complaints import ComplaintStore, CATEGORIES, ACTIONS, EVIDENCE, OUTCOMES, CONTEXT_NONE
+from side_b_independent_regression import build_report as build_independent_report, markdown as independent_markdown
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -480,6 +481,14 @@ def _integral_diagnostic():
     return markdown_report(run_audit(ROOT))
 
 
+def _independent_diagnostic():
+    try:
+        report=build_independent_report(ROOT)
+        return independent_markdown(report),pd.DataFrame(report["scenarios"]),pd.DataFrame(report["issues"])
+    except (ValueError,KeyError,OSError,TypeError,ArithmeticError) as e:
+        return "FALLA de reconstrucción: "+escape(str(e)),pd.DataFrame(),pd.DataFrame()
+
+
 def _eligible_dropdown(profile: str, representation_name: str, policy: str):
     representation=REPRESENTATIONS[representation_name]
     ranked,pool,_=ENGINE.recommendations(profile,policy,representation,10)
@@ -805,6 +814,15 @@ def create_app():
                     integral_button=gr.Button("Comprobar SIDE B",variant="secondary")
                     integral_result=gr.Markdown()
                     integral_button.click(_integral_diagnostic,outputs=integral_result)
+                with gr.Accordion("Regresión matemática independiente · 476 posiciones",open=False):
+                    gr.Markdown("Reconstrucción con Python estándar, sin reutilizar el cálculo TF-IDF, percentiles ni cupos del motor. "
+                                "Se cotejan después las referencias históricas y los candidatos elegibles del motor actual. "
+                                "Sin bloqueos de supervisión, sin escritura de evidencias ni consultas externas.")
+                    independent_button=gr.Button("Ejecutar regresión independiente",variant="secondary")
+                    independent_result=gr.Markdown()
+                    independent_scenarios=gr.Dataframe(interactive=False,label="Escenarios históricos cotejados")
+                    independent_issues=gr.Dataframe(interactive=False,label="Discrepancias detectadas")
+                    independent_button.click(_independent_diagnostic,outputs=[independent_result,independent_scenarios,independent_issues])
                 with gr.Accordion("Supervisión humana (demostración)",open=False):
                     gr.Markdown("**Demostración local, no despliegue público.** Las acciones requieren una clave configurada en `SIDEB_REVIEW_TOKEN` antes de iniciar la app. Sin ella, el panel queda en **solo lectura**. La clave no se guarda en los CSV. Las decisiones no alteran los resultados científicos.")
                     with gr.Row():
