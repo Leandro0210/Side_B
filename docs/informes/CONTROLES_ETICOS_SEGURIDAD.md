@@ -44,7 +44,7 @@ El registro `docs/matriz_riesgos.csv` tiene once riesgos con responsables funcio
 ## 6. Privacidad y custodia
 
 - No se conectan cuentas de Spotify ni se descargan historiales privados.
-- Las respuestas individuales no se incluyen en GitHub. El estudio actualizado contiene únicamente nueve relatos anonimizados en resumen agregado.
+- Las respuestas individuales no se incluyen en GitHub. Los resultados de recepción humana se retiraron de la edición pública; una futura evaluación requiere autorización verificable.
 - No recolectar nombres, contactos o datos sensibles innecesarios en `reason` o `reviewer_alias`.
 - Guardar la clave en un gestor local y nunca añadirla al repositorio, ZIP ni capturas.
 - Al finalizar el curso, decidir con los participantes si se conservarán las evaluaciones reales; documentar consentimiento, acceso, retención y borrado antes de reclutar más personas.

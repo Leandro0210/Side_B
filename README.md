@@ -12,7 +12,7 @@ SIDE B permite investigar cómo el peso de la popularidad modifica la exposició
 
 | Recurso | Acceso |
 |---|---|
-| Artículo científico (PDF) | [Abrir manuscrito](docs/manuscrito/SIDE_B_Articulo_Cientifico_Revista_3i.pdf) |
+| Artículo científico | [Nota de versión y estado del PDF](docs/manuscrito/README.md) |
 | Notas de versión del manuscrito | [Documentación editorial](docs/manuscrito/README.md) |
 | Dataset (576 grabaciones y 72 artistas) | [CSV](data/dataset_v1/side_b_dataset.csv) · [Diccionario](docs/DICCIONARIO_DATOS.md) |
 | Resultados de las cuatro políticas | [Ablación](data/auditoria_v0_1/ablation_overall.csv) · [Por perfil](data/auditoria_v0_1/ablation_by_profile.csv) · [Robustez](data/robustez_v0_2/robustness_overall.csv) |
@@ -70,7 +70,7 @@ Si PowerShell impide activar el entorno, sustituir `python` por `.\.venv\Scripts
 
 ### Resultado central y alcance
 
-En seis perfiles con 60 puestos por política, A asigna 36/60 (60 %) al tercil alto y C 18/60 (30 %). Este cambio descriptivo de 30 puntos porcentuales no acredita satisfacción humana, justicia universal ni impacto social observado. El sistema es un prototipo académico local; no está autorizado para despliegue público. Los relatos agregados requieren verificar el consentimiento aplicable antes de su difusión formal.
+En seis perfiles con 60 puestos por política, A asigna 36/60 (60 %) al tercil alto y C 18/60 (30 %). Este cambio descriptivo de 30 puntos porcentuales no acredita satisfacción humana, justicia universal ni impacto social observado. El sistema es un prototipo académico local; no está autorizado para despliegue público. La evidencia humana exploratoria fue retirada de esta edición por no disponer de autorización verificable para su difusión.
 
 ---
 
@@ -103,7 +103,7 @@ Los parámetros avanzados —políticas B/D, representación con etiqueta de mue
 - A: 25 % de peso de popularidad; C: 5 %. Los otros modelos B/D añaden una restricción de exposición por grupo.
 - Baja/media/alta significan **terciles de oyentes de esta muestra**. No indican qué artistas son emergentes ni equivalen a grupos protegidos.
 - La similitud se calcula con etiquetas musicales, **no** con valoraciones verificadas de usuarios.
-- Los nueve relatos recibidos se analizan solo de forma **cualitativa y agregada**. No se atribuyen puntuaciones por canción que no fueron comunicadas.
+- No se difunden resultados de recepción humana; la evaluación se limita al experimento computacional.
 - Las acciones de supervisión se registran aparte y solo modifican la **demostración** local, no los resultados científicos.
 
 ## Pruebas
@@ -145,7 +145,7 @@ Se añadió una comprobación reproducible del sistema que **no** sustituye una 
 
 El diagnóstico comprueba SHA-256, reproduce **48 escenarios** de los cuatro modelos en seis perfiles y dos representaciones, verifica los desgloses de puntuación y simula una intervención humana autorizada en un directorio temporal. Comprueba los archivos **versionados** para evitar subir respuestas individuales si está disponible Git. En la pestaña **Auditoría ética → Validación integral reproducible** puedes ejecutarlo sin mostrar las tablas hasta solicitarlas.
 
-**Estudio de recepción v0.8:** se recibieron nueve relatos de preferencias, publicados solo como cinco tendencias temáticas agregadas, sin nombres, datos personales ni notas individuales por canción. Los relatos son indirectos y no disponemos de consentimientos documentados, por lo que **no se calcula una mejora de relevancia A frente a C**. El diagnóstico conserva el estado de validación humana cuantitativa como **PENDIENTE**. El despliegue público **no está aprobado**.
+**Evidencia humana retirada:** no se muestran resultados humanos en esta edición. El diagnóstico mantiene la validación humana como PENDIENTE; la retirada no acredita consentimiento ni autoriza despliegue público.
 
 Resultados y límites: [`docs/informes/VALIDACION_INTEGRAL_V06.md`](docs/informes/VALIDACION_INTEGRAL_V06.md) y [`docs/informes/ESTUDIO_EXPLORATORIO_V08.md`](docs/informes/ESTUDIO_EXPLORATORIO_V08.md).
 
@@ -189,4 +189,4 @@ Para comprobar la revisión, las figuras reproducibles y sus fuentes:
 - [Plan de figuras y tablas del paper](docs/guias/PLAN_FIGURAS_TABLAS_PAPER.md)
 - [Guía de formato Revista 3i](docs/guias/FORMATO_PAPER_REVISTA_3I.md)
 
-**Manuscrito académico:** consulta la [versión Word y PDF versionada](docs/manuscrito/) y sus [notas editoriales](docs/manuscrito/README.md). El PDF de entrega se mantiene en la ruta indicada en la guía rápida. El Word versionado corresponde a una revisión anterior y no representa necesariamente la última versión del PDF; consultar las notas de versión. No incorporar puntuaciones humanas que no fueron registradas, no afirmar consentimientos inexistentes ni autorizar despliegue público.
+**Manuscrito académico:** consulta las [notas de versión](docs/manuscrito/README.md). Las ediciones anteriores fueron retiradas del árbol vigente; la edición sin resultados humanos debe incorporarse en la ruta indicada. No atribuir puntuaciones humanas ni afirmar consentimientos inexistentes.

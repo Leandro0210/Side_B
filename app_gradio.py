@@ -200,29 +200,9 @@ def _compare(profile: str, left: str, right: str,representation_name: str, top_k
 
 
 def _evaluation_note(real: pd.DataFrame) -> str:
-    """Solo mostrar evidencia individual cuando está disponible localmente."""
-    if real.empty:
-        return ("**Calificaciones por canción:** no hay un resumen local autorizado. "
-                "Los nueve relatos cualitativos se muestran agrupados abajo, pero "
-                "no permiten comparar numéricamente la relevancia de los modelos A/C.")
-    return ("**Calificaciones por canción:** se encontró un resumen local de formularios completos. "
-            "Considéralo por separado de los relatos cualitativos y revisa consentimiento "
-            "y trazabilidad antes de usarlo como evidencia de investigación.")
-
-
-def _eval_tables():
-    real = ENGINE.evaluation()
-    return real, _evaluation_note(real)
-
-
-def _study_summary() -> pd.DataFrame:
-    path = ROOT / "data" / "estudio_v08" / "resumen_grupal.csv"
-    table = pd.read_csv(path, sep=";")
-    if table["participantes"].sum() != 9 or len(table) != 5:
-        raise ValueError("El resumen agregado de nueve relatos no coincide con su manifiesto")
-    return table.rename(columns={"grupo_interpretativo":"Patrón de recepción",
-                                 "participantes":"Relatos",
-                                 "descripcion":"Qué expresaron"})
+    """No publicar resultados humanos en esta edición, incluso si existen archivos locales."""
+    return ("**Evaluación humana:** evidencia retirada de la edición pública. "
+            "No se muestran resultados ni se comparan preferencias A/C sin autorización verificable.")
 
 
 def _integral_diagnostic():
@@ -376,22 +356,12 @@ def create_app():
                     gr.Dataframe(value=issues[list(columns)].rename(columns=columns),
                                  label="Casos que necesitan revisión",interactive=False)
                     gr.Markdown("**Importante:** un artista puede coincidir con el género del perfil sin que "
-                                "todas sus grabaciones lo hagan. Las respuestas históricas describen "
-                                "otros ejemplos y no se recalculan retroactivamente. "
+                                "todas sus grabaciones lo hagan. Las evaluaciones futuras deben considerar "
+                                "los ejemplos efectivamente presentados; no se recalculan resultados históricos. "
                                 "Detalles: `docs/informes/CALIDAD_CATALOGO_V09.md`.")
-                with gr.Accordion("Estudio exploratorio de participantes",open=False):
-                    gr.Markdown("**9 relatos recibidos:** resumen temático anónimo de preferencias "
-                                "transmitidas por el responsable del proyecto. "
-                                "No hay 28 calificaciones verificadas por persona ni se dispone de "
-                                "consentimientos documentados en este repositorio.")
-                    gr.Dataframe(label="Resumen cualitativo agregado · 9 relatos",value=_study_summary(),interactive=False)
-                    gr.Markdown("**Interpretación:** hay diferencias de afinidad por género y por idioma; "
-                                "la muestra no permite generalizar ni calcular una preferencia cuantitativa A/C. "
-                                "Metodología: `docs/informes/ESTUDIO_EXPLORATORIO_V08.md`.")
-                    with gr.Accordion("Calificaciones por canción (solo archivo local autorizado)",open=False):
-                        evaluation_state=gr.Markdown(value=_evaluation_note(ENGINE.evaluation()))
-                        real=gr.Dataframe(label="Agregados de formularios completos",value=ENGINE.evaluation(),interactive=False)
-                        gr.Button("Actualizar calificaciones locales").click(_eval_tables,outputs=[real,evaluation_state])
+                with gr.Accordion("Evaluación humana · evidencia retirada",open=False):
+                    gr.Markdown(_evaluation_note(pd.DataFrame()))
+                    gr.Markdown("Decisión documentada en `docs/informes/ESTUDIO_EXPLORATORIO_V08.md`.")
                 with gr.Accordion("Validación integral reproducible · v0.6",open=False):
                     gr.Markdown("Ejecuta las verificaciones técnicas **sin modificar el dataset**. "
                                 "El resultado distingue los controles comprobados de los "
@@ -447,7 +417,7 @@ def create_app():
 - Las decisiones humanas requieren una clave local (no hay autenticación de usuarios multirol).
 - Cada acción exige alias, decisión y justificación; el registro se firma con una cadena HMAC y se comprueba antes de usar bloqueos.
 - Entradas y perfiles se validan en el servidor; no se alteran el dataset ni los CSV de experimentos.
-- Las respuestas individuales no se publican; solo se muestran tendencias agregadas de nueve relatos indirectos.
+- La evidencia humana exploratoria se retiró de la distribución pública; no se muestran resultados humanos.
 - La selección de grabaciones visibles está sujeta a un control automático de metadatos, **sin certificar que la canción corresponda al género**; el ranking sigue siendo de artistas.
 
 **Límites:** una clave compartida no ofrece identidades verificadas ni protección frente a alguien con acceso completo a la computadora y la clave. La cadena detecta cambios intermedios, pero no garantiza detectar que alguien borró el archivo completo o su tramo final. No desplegar públicamente sin autenticación real, respaldos y controles de acceso.
@@ -457,7 +427,7 @@ def create_app():
                                 "no frecuencias medidas. Ningún control técnico elimina por sí solo un riesgo ético.")
                     gr.Markdown("**Privacidad y explicaciones:** la app no solicita cuentas de streaming; los perfiles no se almacenan. "
                                 "El desglose del ranking puede verse en Descubrir música → ¿Por qué aparecen estos artistas? "
-                                "Las respuestas individuales son privadas; los relatos cualitativos no equivalen a puntuaciones completas por canción. "
+                                "La evidencia humana no se muestra en esta edición pública. "
                                 "Consulta `docs/PRIVACIDAD_EXPLICABILIDAD.md` antes de compartir o publicar resultados.")
                     gr.Markdown("**Prioridades iniciales** (ordenadas de mayor a menor):")
                     gr.Dataframe(value=_risk_table(),label="Registro de riesgos y tareas",interactive=False)

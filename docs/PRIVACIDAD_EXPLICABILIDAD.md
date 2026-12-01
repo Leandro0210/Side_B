@@ -6,7 +6,7 @@
 - **Perfiles de escucha en la demo:** solo se selecciona un género de los seis disponibles. No se solicita nombre, correo, historial privado, cuenta de Spotify ni ubicación del oyente.
 - **Evaluación real:** la encuesta usa identificadores P01, P02… y debe recopilarse solo con consentimiento, sin datos personales ni información identificativa en `notes`. Las respuestas individuales y la clave de asignación `private/` se conservan **fuera de GitHub**.
 - **Supervisión local:** el auditor usa un alias y un motivo; el registro se guarda en `data/supervision/` (excluido de Git), con firma HMAC de integridad y clave en variable de entorno. No se deben incluir nombres, contactos ni datos personales en esos campos.
-- **Retención recomendada:** conservar solo agregados de evaluación necesarios para el paper. Borrar las respuestas individuales tras el periodo académico y el consentimiento aplicable.
+- **Retención recomendada:** no difundir evidencia humana sin autorización verificable. Custodiar temporalmente cualquier evidencia existente fuera de GitHub, con acceso limitado al autor y responsable académico; acordar en privado finalidad, permisos y plazo de conservación o eliminación. No publicar formularios ni detalles de participantes.
 
 ## Explicación fiel de cada recomendación
 
@@ -27,4 +27,4 @@ Con `w=0.25` (A/B) o `w=0.05` (C/D). Los modelos B y D incorporan además un top
 
 ## Evidencia para el paper
 
-Usar CSV agregados, capturas que no muestren claves ni respuestas individuales, comprobaciones de integridad, pruebas unitarias y explicaciones reproducibles. Distinguir siempre resultados del modelo, relatos cualitativos y calificaciones efectivamente recibidas por canción.
+Usar únicamente resultados computacionales, capturas sin claves ni datos humanos, comprobaciones de integridad, pruebas unitarias y explicaciones reproducibles. La evidencia de recepción fue retirada; no se afirma preferencia humana.

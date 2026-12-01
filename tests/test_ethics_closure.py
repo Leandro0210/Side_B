@@ -15,7 +15,6 @@ class EthicsClosureTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         for relative in (
             "data/auditoria_v0_1/ablation_overall.csv",
-            "data/estudio_v08/resumen_grupal.csv",
             "docs/matriz_riesgos.csv",
         ):
             dest = self.root / relative
@@ -27,7 +26,7 @@ class EthicsClosureTests(unittest.TestCase):
         self.assertEqual(report["evidencia"]["politicas"]["A"]["alta"], 36)
         self.assertEqual(report["evidencia"]["politicas"]["C"]["alta"], 18)
         self.assertEqual(report["evidencia"]["diferencia_puntos_porcentuales_A_C"], 30.0)
-        self.assertEqual(report["evidencia"]["relatos_cualitativos_agregados"], 9)
+        self.assertFalse(report["evidencia"]["evidencia_humana_publicada"])
 
     def test_no_automatic_release_or_closed_gates(self):
         report = build_report(self.root)
@@ -62,17 +61,11 @@ class EthicsClosureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_report(self.root)
 
-    def test_reject_absent_aggregated_reports(self):
+    def test_reject_withdrawn_evidence(self):
         path = self.root / "data/estudio_v08/resumen_grupal.csv"
-        with path.open(encoding="utf-8", newline="") as f:
-            rows = list(csv.DictReader(f, delimiter=";"))
-            fields = list(rows[0])
-        rows[0]["participantes"] = "0"
-        with path.open("w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=fields, delimiter=";")
-            writer.writeheader()
-            writer.writerows(rows)
-        with self.assertRaises(ValueError):
+        path.parent.mkdir(parents=True)
+        path.write_text("PRIVATE_TEST_ONLY", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "retirada"):
             build_report(self.root)
 
 

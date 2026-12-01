@@ -1,6 +1,6 @@
 """Dictamen reproducible de cierre técnico y límites éticos de SIDE B.
 
-Utiliza resultados experimentales y conteos agregados existentes. No infiere
+Utiliza resultados experimentales; no incorpora evidencia humana retirada. No infiere
 respuestas individuales, satisfacción humana ni certificación de equidad.
 """
 from __future__ import annotations
@@ -41,7 +41,6 @@ def build_report(root: Path = ROOT) -> dict:
     root = Path(root)
     ablation_path = root / "data/auditoria_v0_1/ablation_overall.csv"
     risk_path = root / "docs/matriz_riesgos.csv"
-    study_path = root / "data/estudio_v08/resumen_grupal.csv"
     ablation = _csv_rows(ablation_path)
     policies = {r["policy"]: r for r in ablation}
     if set(policies) != set(POLICIES.values()):
@@ -71,12 +70,8 @@ def build_report(root: Path = ROOT) -> dict:
             raise ValueError(f"Prioridad de riesgo incoherente: {rid}")
     if len(risks) != 11 or any(rid not in seen for _, _, ids in GATES for rid in ids.split("|")):
         raise ValueError("El dictamen requiere los 11 riesgos documentados")
-    study = _csv_rows(study_path, delimiter=";")
-    total_reports = sum(int(r["participantes"]) for r in study)
-    if total_reports != 9:
-        raise ValueError("El resumen agregado debe corresponder a nueve relatos")
-    if any("nombre" in k.lower() or "correo" in k.lower() for k in study[0]):
-        raise ValueError("El resumen público no debe incluir identificadores personales")
+    if (root / "data/estudio_v08/resumen_grupal.csv").exists():
+        raise ValueError("Evidencia humana retirada presente en la distribución")
     high = sum(int(r["prioridad_estimada"]) >= 15 for r in risks)
     return {
         "formato": "SIDE_B_DICTAMEN_ETICO_V011",
@@ -85,13 +80,13 @@ def build_report(root: Path = ROOT) -> dict:
             "reduccion_posiciones_altas_A_C": stats["A"]["alta"] - stats["C"]["alta"],
             "diferencia_puntos_porcentuales_A_C": (stats["A"]["alta_porcentaje"] -
                                                     stats["C"]["alta_porcentaje"]),
-            "relatos_cualitativos_agregados": total_reports,
+            "evidencia_humana_publicada": False,
             "riesgos_total": len(risks), "riesgos_prioridad_alta": high,
         },
         "interpretacion": (
             "La diferencia de exposición es descriptiva, no una prueba de justicia, "
             "causalidad ni satisfacción. Las posiciones no son oyentes independientes. "
-            "Nueve relatos indirectos no permiten calcular preferencias A/C pareadas."
+            "La evidencia humana fue retirada; no se calculan preferencias A/C pareadas."
         ),
         "criterios_de_salida": [
             {"id": key, "descripcion": detail, "riesgos": ids.split("|"),
@@ -100,7 +95,7 @@ def build_report(root: Path = ROOT) -> dict:
         ],
         "uso_academico_local": "PERMITIDO_CON_LIMITACIONES",
         "despliegue_publico": "NO_AUTORIZADO",
-        "paper_formato_revista_3i": "PLANIFICADO_NO_REDACTADO",
+        "paper_formato_revista_3i": "REVISION_PUBLICA_SIN_EVIDENCIA_HUMANA",
     }
 
 
@@ -113,8 +108,7 @@ def main() -> int:
     metrics = report["evidencia"]
     print(f"A: {metrics['politicas']['A']['alta']}/60 puestos de popularidad alta; "
           f"C: {metrics['politicas']['C']['alta']}/60.")
-    print(f"{metrics['relatos_cualitativos_agregados']} relatos agregados; "
-          f"{metrics['riesgos_total']} riesgos; "
+    print(f"Evidencia humana retirada; {metrics['riesgos_total']} riesgos; "
           f"{metrics['riesgos_prioridad_alta']} de prioridad alta.")
     print(f"Despliegue público: {report['despliegue_publico']}. "
           f"Criterios pendientes: {len(report['criterios_de_salida'])}.")

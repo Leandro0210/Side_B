@@ -27,3 +27,6 @@ resultados_validacion/
 
 # Informes regenerables de revisión de riesgos
 resultados_riesgos/
+
+# Evidencia humana retirada: nunca incorporar a la distribución pública
+data/estudio_v08/

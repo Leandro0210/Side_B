@@ -24,12 +24,12 @@ La fuente autoritativa es [`../matriz_riesgos.csv`](../matriz_riesgos.csv), con 
 | R02 | 15 | Catálogo íntegro; variables incompletas y respaldos | Auditar faltantes por subgrupos y contrastar metadatos |
 | R03 | 8 | Ejemplos no musicales detectados y reemplazos de metadatos | Escuchar alternativas y resolver el ejemplo faltante |
 | R04 | 12 | Clave local, validación y registro HMAC probados | Separar roles, registrar custodia y revisión externa |
-| R05 | 12 | Respuestas individuales excluidas del repositorio conocido | Consentimiento, retención, permisos y revisión de publicación |
-| R06 | 16 | Relatos agregados sin inferir puntuaciones por canción | Obtener evaluaciones por ítem y consentimientos verificables |
+| R05 | 12 | Evidencia humana retirada del árbol vigente; copias históricas requieren revisión | Consentimiento, retención, permisos y revisión de publicación |
+| R06 | 16 | Retirada de evidencia humana de la edición pública; sin inferir puntuaciones | Obtener evaluaciones por ítem y consentimientos verificables |
 | R07 | 12 | Limitación de muestreo reconocida | Ampliar regiones e idiomas antes de extrapolar |
 | R08 | 15 | Interfaz restringida a localhost | Autenticación individual, TLS y control de abuso para cualquier despliegue |
 | R09 | 12 | Integridad HMAC revisada en pruebas | Copias externas, recuperación verificada y custodia de claves |
-| R10 | 12 | Diferencias por idioma observadas cualitativamente | Probar pertinencia por idioma en una muestra pertinente |
+| R10 | 12 | Idioma no modelado; evaluación humana pendiente | Probar pertinencia por idioma en una muestra pertinente |
 | R11 | 16 | Exposición y similitud proxy reproducibles | Contrastar con valoraciones y evitar inferencias causales |
 
 ## Cómo reproducir la revisión

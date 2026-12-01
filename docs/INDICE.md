@@ -13,7 +13,7 @@
 
 - `PRIVACIDAD_EXPLICABILIDAD.md`: variables explicativas, privacidad y limitaciones.
 - `informes/CONTROLES_ETICOS_SEGURIDAD.md`: controles de autorización, integridad y tareas abiertas.
-- `informes/ESTUDIO_EXPLORATORIO_V08.md`: nueve relatos agregados y límites de interpretación.
+- `informes/ESTUDIO_EXPLORATORIO_V08.md`: decisión de retirada de evidencia humana y límites de interpretación.
 - `informes/CALIDAD_CATALOGO_V09.md`: validación de metadatos de ejemplos musicales.
 - `matriz_riesgos.csv`: 11 riesgos con prioridades, responsables y acciones pendientes.
 - `informes/MATRIZ_RIESGOS_MITIGACION_V010.md`: trazabilidad de mitigaciones y decisión provisional.
@@ -22,7 +22,7 @@
 ## Preparación editorial
 
 - `guias/FORMATO_PAPER_REVISTA_3I.md`: restricciones de las seis páginas de la plantilla entregada y mapa de evidencias para la futura redacción del paper.
-- `../side_b_ethics_closure.py`: resumen reproducible de A/B/C/D, nueve relatos agregados, once riesgos y siete criterios pendientes.
+- `../side_b_ethics_closure.py`: resumen reproducible de A/B/C/D, retirada de evidencia humana, once riesgos y siete criterios pendientes.
 - `../README.md`: arranque de Gradio y guía principal.
 
 - `informes/REVISION_FINAL_RUBRICA_V012.md`: auditoría final de los siete criterios (100 puntos) y limitaciones.

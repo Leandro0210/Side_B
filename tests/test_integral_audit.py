@@ -36,10 +36,10 @@ class TestIntegralAudit(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError,"MODIFICADO"):
                 _integrity(ROOT)
 
-    def test_published_aggregate_has_nine_reports_but_no_paired_ratings(self):
+    def test_withdrawal_does_not_imply_human_validation(self):
         status, note = _human_evidence(ROOT)
         self.assertEqual(status, "PENDIENTE")
-        self.assertIn("9 relatos",note)
+        self.assertIn("retirada",note)
         self.assertIn("consentimientos",note)
         self.assertFalse(self.report["human_preference_validated"])
 
@@ -61,6 +61,15 @@ class TestIntegralAudit(unittest.TestCase):
             status, detail=_human_evidence(Path(temp))
         self.assertEqual(status,"PENDIENTE")
         self.assertIn("no se deducen",detail)
+
+    def test_withdrawn_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "data/estudio_v08/resumen_grupal.csv"
+            path.parent.mkdir(parents=True)
+            path.write_text("PRIVATE_TEST_ONLY", encoding="utf-8")
+            status, detail = _human_evidence(Path(temp))
+            self.assertEqual(status, "FALLA")
+            self.assertNotIn("PRIVATE_TEST_ONLY", detail)
 
     def test_integral_summary_does_not_expose_secrets(self):
         content=markdown_report(self.report)

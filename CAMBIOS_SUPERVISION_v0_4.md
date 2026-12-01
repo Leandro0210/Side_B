@@ -4,7 +4,7 @@
 
 - 576 grabaciones, 72 artistas, políticas A/B/C/D, resultados de ablación y robustez.
 - Las tres pestañas sencillas de Gradio.
-- Separación entre los datos experimentales, la evidencia de recepción humana y las decisiones de supervisión; la evidencia pública vigente de recepción se limita a nueve relatos agregados.
+- Separación entre los datos experimentales, la evidencia de recepción humana y las decisiones de supervisión; la evidencia de recepción fue retirada de la edición pública.
 
 ## Añadimos
 

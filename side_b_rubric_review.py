@@ -75,7 +75,7 @@ def build_review(root: Path = ROOT) -> dict:
     recorded = sum(1 for row in raw if row["recording_popularity_status"] != "available")
     missing_genres = sum(1 for row in raw if not row["recording_genres"].strip())
     stats = summary["evidencia"]
-    if stats["riesgos_total"] != 11 or stats["relatos_cualitativos_agregados"] != 9:
+    if stats["riesgos_total"] != 11 or stats["evidencia_humana_publicada"] is not False:
         raise ValueError("Desalineación entre la revisión y el dictamen ético")
     return {"formato": "SIDE_B_REVISION_RUBRICA_V012",
             "criterios": items,
@@ -90,14 +90,14 @@ def build_review(root: Path = ROOT) -> dict:
             "experimento": {"alta_A": stats["politicas"]["A"]["alta"],
                             "alta_C": stats["politicas"]["C"]["alta"],
                             "diferencia_puntos_porcentuales": stats["diferencia_puntos_porcentuales_A_C"]},
-            "estudio_humano": {"relatos_agregados": 9,
+            "estudio_humano": {"evidencia_publicada": False,
                                "notas_pareadas_A_C_verificadas": False,
                                "consentimientos_documentados_verificados": False},
             "riesgos": {"total": stats["riesgos_total"], "alta_prioridad": stats["riesgos_prioridad_alta"]},
             "criterios_de_salida_pendientes": len(summary["criterios_de_salida"]),
             "dictamen": "APTO_PARA_DEFENSA_EXPLORATORIA_CON_LIMITACIONES",
             "despliegue_publico": "NO_AUTORIZADO",
-            "paper": "PENDIENTE_DE_MAQUETACION_Y_BIBLIOGRAFIA",
+            "paper": "REVISION_PUBLICA_SIN_EVIDENCIA_HUMANA",
             "nota": "Cobertura documental no equivale a nota, equidad demostrada o consentimiento obtenido."}
 
 

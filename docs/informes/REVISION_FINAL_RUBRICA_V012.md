@@ -31,14 +31,14 @@ La representación sin la etiqueta de muestreo muestra que algunos perfiles camb
 
 La revisión del catálogo identificó **cinco ejemplos ilustrativos con problemas claros de metadatos**; cuatro recibieron una alternativa propuesta y uno no tiene ejemplo apto en el dataset. Las alternativas requieren escucha editorial. Los rankings originales no se alteran.
 
-Los **nueve relatos verbales** comunicados por el responsable se resumen en cinco patrones **agregados**. No hay un conjunto de valoraciones pareadas por canción documentado en este repositorio ni constancias de consentimiento individual. Por tanto, no se debe asignar a los nueve participantes medias A/C, diferencias estadísticas, escuchas verificadas o datos fabricados como si fuesen cuestionarios completados. Los porcentajes de exposición proceden de **puestos de ranking**, no de personas encuestadas.
+La evidencia de recepción humana se retiró de la edición pública por falta de autorización verificable para su difusión. No se presentan medias A/C, diferencias estadísticas, escuchas verificadas ni respuestas atribuidas a participantes. Los porcentajes de exposición proceden de puestos de ranking, no de personas encuestadas.
 
 La matriz identifica **11 riesgos**, de los que **5 tienen prioridad inicial alta**, sin certificar mitigación completa. Los siete criterios de salida del dictamen siguen pendientes. La protección local con clave y registros HMAC no equivale a seguridad pública; una cadena HMAC por sí sola no prueba que un archivo no fue truncado o eliminado.
 
 ## Observaciones de revisión crítica
 
 1. **Corrigir la presentación de las conclusiones:** evitar «eliminamos sesgos», «mejora de satisfacción», «algoritmo ético» o «artistas emergentes». La afirmación respaldada es **reducción de exposición relativa del tercil alto en esta muestra**.
-2. **Separar análisis de ranking y relatos de personas:** nunca convertir descripciones generales en notas de ítems ni en pruebas de significación.
+2. **Separar análisis de ranking y evaluación humana:** no utilizar evidencia retirada ni convertir descripciones en notas de ítems.
 3. **Documentar las restricciones del paper:** los tres resúmenes, resultados de mínimo tres páginas, referencias y declaraciones deben caber en 6–12 páginas con interlineado 1,5.
 4. **Atribuir correctamente figuras y tablas:** datos derivados de CSV publicados; las tablas deben insertarse de modo editable y las figuras en PNG de alta resolución, con título, número y nota APA 7.
 5. **No confundir controles con impacto social observado:** el registro de riesgos es un análisis preventivo fundamentado, no un experimento de impacto sobre artistas reales.
@@ -63,6 +63,6 @@ Se preservan **PNG de 300 ppp y CSV reutilizables**. El tamaño de las imágenes
 
 ## Decisión para la siguiente etapa
 
-**Procede redactar un paper académico exploratorio**, haciendo explícitos el alcance del prototipo y sus límites. El trabajo **no** está listo para afirmar satisfacción probada ni para uso público. Se podrán incluir observaciones cualitativas agregadas únicamente con la información y permisos correspondientes; el resultado central autosuficiente es la ablación algorítmica con robustez y análisis de riesgos.
+**Procede mantener un paper académico exploratorio**, haciendo explícitos el alcance del prototipo y sus límites. El trabajo **no** está listo para afirmar satisfacción probada ni para uso público. La edición pública excluye la evidencia humana retirada; el resultado central autosuficiente es la ablación algorítmica con robustez y análisis de riesgos.
 
 Antes de considerar el manuscrito entregable se verificarán autoría, afiliación, fuente de las palabras clave UNESCO, **10–50 referencias primarias reales**, formato APA 7, tablas y figuras, resúmenes en tres idiomas y consentimiento escrito cuando corresponda. Esto es trabajo editorial pendiente, no una nueva exigencia inventada por SIDE B.

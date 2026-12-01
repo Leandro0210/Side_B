@@ -23,7 +23,7 @@ También es accesible en Gradio → **Auditoría ética** → **Validación inte
 5. Consistencia de exposición A/B/C/D en la representación con etiqueta de muestreo, contra el experimento de ablación original.
 6. Supervisión humana en directorio temporal: clave incorrecta rechazada, bloqueo y reversión funcionales, manipulación de evento detectada por HMAC; la prueba no modifica registros históricos del usuario.
 7. Verificación de ejecución local y exploración de **rutas versionadas** con Git para detectar carpetas conocidas de respuestas individuales, claves y registros privados. Sin repositorio Git, esta comprobación se marca **PENDIENTE**, no como superada.
-8. Disponibilidad de agregados de evaluación humana: sin datos privados autorizados no se deduce ninguna puntuación; la ampliación humana continúa **PENDIENTE**.
+8. Retirada de evidencia humana: no se publican resultados de recepción ni se deducen puntuaciones; la ampliación humana continúa **PENDIENTE**.
 
 ## Resultado descriptivo reproducido
 
@@ -42,7 +42,7 @@ Estas proporciones describen **exposición entre los puestos del ranking** y no 
 - **Uso real o despliegue público:** **NO APROBADO**. Faltan autenticación y autorización multiusuario, cifrado y política de retención verificable, recuperación ante eliminación/truncamiento del registro, revisión de seguridad, consentimiento y más participantes reales.
 - El HMAC de eventos detecta alteraciones del contenido existentes, pero no prueba por sí solo que un archivo no fue borrado o truncado hasta un prefijo válido. Requiere anclaje, respaldo externo y custodia de claves.
 - La revisión de metadatos v0.9 ya evita enseñar como canciones cinco ejemplos originales no aptos (cuatro con alternativa del mismo artista y uno sin ejemplo). **La escucha verificable y la revisión editorial siguen pendientes.** Véase `CALIDAD_CATALOGO_V09.md`.
-- No publicar formularios individuales ni claves de asignación. Los nueve relatos recibidos son cualitativos e indirectos: no permiten inferir preferencias cuantitativas A/C.
+- No publicar formularios individuales ni claves de asignación. Los resultados de recepción se retiraron de la edición pública; no se infieren preferencias cuantitativas A/C.
 
 **Siguiente evidencia humana:** invitar participantes voluntarios con consentimiento, mostrar grabaciones comprobadas y registrar la valoración real de forma seudonimizada; documentar limitaciones de muestra y análisis. El manuscrito posterior, preparado con la plantilla de la asignatura, está en `docs/manuscrito/`.
 

@@ -19,9 +19,9 @@ El dataset consta de **72 artistas y 576 grabaciones**, clasificados mediante se
 
 La evaluación de robustez sin usar `sampling_genre` como característica confirma que los resultados dependen de la representación y de la elegibilidad de cada perfil; **no** se elige una política ganadora universal. Los rankings originales y sus huellas SHA-256 se conservan. Fuentes internas: `data/auditoria_v0_1/ablation_overall.csv`, `docs/informes/ROBUSTEZ.md` y `docs/manifiesto_evidencias_sha256.json`.
 
-## Hallazgos de personas y límites de recepción
+## Evidencia humana retirada
 
-Se cuenta con **nueve relatos verbales** comunicados por una persona responsable del proyecto, resumidos por temas sin datos identificables. Se describe heterogeneidad de preferencias: mayor recepción relativa del pop en dos relatos, del rock en dos, interés por el idioma español en uno, baja afinidad general en tres y calificaciones intermedias en uno. Las categorías son **interpretaciones del relato**, no porcentajes poblacionales. No se dispone en el repositorio de consentimientos escritos ni matrices verificadas de puntuaciones por canción y persona. Por tanto, **no es válido** calcular con ellos una diferencia de relevancia humana A/C, medias por participante o significación estadística. Fuente: `docs/informes/ESTUDIO_EXPLORATORIO_V08.md` y `data/estudio_v08/resumen_grupal.csv`.
+No se difunden resultados de recepción humana porque no se dispone de constancias verificables de autorización. Se excluyen de la evaluación pública y no se infieren preferencias A/C, satisfacción ni significación estadística. La decisión no altera el experimento computacional. Ver `docs/informes/ESTUDIO_EXPLORATORIO_V08.md`.
 
 ## Calidad musical, privacidad y supervisión
 
@@ -33,7 +33,7 @@ El prototipo incorpora control local con clave, bloqueo reversible y registro HM
 
 La matriz vigente contiene **once riesgos**, cinco con prioridad inicial alta (puntuación de 15 a 25). Esas valoraciones se asignaron cualitativamente; **no son tasas observadas**. Ninguna prueba automática cierra un riesgo. Permanecen obligaciones sobre consentimiento, relevancia humana, calidad por escucha, idioma, cobertura cultural, controles de acceso de producción, recuperación de la bitácora y aprobación por responsables.
 
-El diagnóstico `side_b_ethics_closure.py` revisa sin modificar los CSV originales: calcula las diferencias A/C, valida el conteo agregado, contrasta el esquema de riesgos y lista siete **criterios de salida pendientes**. Para ejecutarlo:
+El diagnóstico `side_b_ethics_closure.py` revisa sin modificar los CSV originales: calcula las diferencias A/C, comprueba la ausencia del archivo retirado, contrasta el esquema de riesgos y lista siete **criterios de salida pendientes**. Para ejecutarlo:
 
 ```bash
 python side_b_ethics_closure.py
@@ -50,4 +50,4 @@ python validar_integral_side_b.py
 
 ## Alcance del dictamen
 
-Este documento **cierra el análisis técnico disponible**, no la investigación ni los riesgos. Un futuro paper puede presentar con precisión el experimento de exposición, la robustez, los límites de calidad y los relatos cualitativos, pero debe separar resultados confirmados de inferencias. Ninguna conclusión de significación estadística, beneficio social causal, consentimiento acreditado o cumplimiento normativo debe aparecer si falta evidencia verificable.
+Este documento **cierra el análisis técnico disponible**, no la investigación ni los riesgos. El paper público presenta el experimento de exposición, la robustez y los límites de calidad; no incorpora resultados humanos retirados. Ninguna conclusión de significación estadística, beneficio social causal, consentimiento acreditado o cumplimiento normativo debe aparecer si falta evidencia verificable.
