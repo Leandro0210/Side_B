@@ -81,11 +81,15 @@
     "colorama": "0.4.6"
   },
   "windows_source": "https://pypi.org/project/colorama/0.4.6/",
-  "windows_status": "Extensión propuesta para plataforma Windows; requiere validación de CI y local.",
+  "windows_status": "Validación local Windows 11 con CPython 3.12.10 aprobada (68/68 paquetes, pip check, regresión 476/476, 164 pruebas con una omitida). El runner Windows 2025 no dispone del parche 3.12.16 en la ejecución 46731745741; nueva validación remota con parche 3.12.10 pendiente.",
   "bootstrap_excluded": [
     "pip",
     "setuptools",
     "wheel"
   ],
-  "limitations": "No se congelan ruedas por hash, biblioteca del sistema, imagen exacta del runner ni bootstrap pip. No es certificación de seguridad."
+  "limitations": "No se congelan ruedas por hash, biblioteca del sistema, imagen exacta del runner ni bootstrap pip. No es certificación de seguridad.",
+  "ci_target_python": {
+    "linux": "3.12.16",
+    "win32": "3.12.10"
+  }
 }

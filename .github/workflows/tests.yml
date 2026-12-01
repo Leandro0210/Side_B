@@ -11,8 +11,12 @@ jobs:
         include:
           - os: ubuntu-26.04
             python: ./.venv/bin/python
+            python-version: '3.12.16'
+            environment-flags: '--strict-python'
           - os: windows-2025
             python: ./.venv/Scripts/python.exe
+            python-version: '3.12.10'
+            environment-flags: ''
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -22,14 +26,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12.16'
+          python-version: ${{ matrix.python-version }}
           architecture: 'x64'
           cache: 'pip'
           cache-dependency-path: requirements-lock.txt
       - run: python -m venv .venv
       - run: ${{ matrix.python }} -m pip install -r requirements-lock.txt
       - run: ${{ matrix.python }} -m pip check
-      - run: ${{ matrix.python }} side_b_environment.py --check --strict-python --out "$RUNNER_TEMP/side_b_environment.json"
+      - run: ${{ matrix.python }} -c "import platform; actual=platform.python_version(); expected='${{ matrix.python-version }}'; assert actual == expected, (actual, expected)"
+      - run: ${{ matrix.python }} side_b_environment.py --check ${{ matrix.environment-flags }} --out "$RUNNER_TEMP/side_b_environment.json"
       - uses: actions/upload-artifact@v4
         with:
           name: entorno-${{ matrix.os }}
