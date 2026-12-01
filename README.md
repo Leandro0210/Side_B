@@ -29,7 +29,7 @@ En Windows (PowerShell):
 git clone https://github.com/Leandro0210/Side_B.git
 cd Side_B
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe app_gradio.py
 ```
 
@@ -39,7 +39,7 @@ En Linux/macOS, con Python 3.12 instalado:
 git clone https://github.com/Leandro0210/Side_B.git
 cd Side_B
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-lock.txt
 .venv/bin/python app_gradio.py
 ```
 
@@ -100,11 +100,17 @@ En **Auditoría ética → Privacidad, riesgos y límites del proyecto**, consul
 
 En **Auditoría ética → Regresión matemática independiente · 476 posiciones**, ejecuta una reconstrucción con Python estándar de las dos representaciones y cuatro políticas. Se contrastan 48 escenarios, 476 posiciones, identidades, similitudes, scores, elegibilidad, terciles y relajación; el cotejo posterior con el motor incluye 992 candidatos elegibles (eventos consulta/política). No se modifican los archivos históricos. Consulta [metodología](docs/informes/REGRESION_INDEPENDIENTE_V020.md). Comando: `python side_b_independent_regression.py --check`; para exportar añade `--out ../side_b_regresion`.
 
+### Entorno experimental congelado
+
+`requirements.txt` conserva los rangos de dependencias directas; `requirements-lock.txt` fija 67 paquetes de referencia Linux y una dependencia condicional de Windows. Usa CPython 3.12 x64; referencia exacta 3.12.16. Desde un entorno virtual nuevo, instala el lock, ejecuta `python -m pip check`, `python side_b_environment.py --check` y la regresión independiente. El parche de Python diferente genera un aviso; `--strict-python` exige el parche exacto. El panel **Auditoría ética → Entorno experimental y versiones congeladas** muestra diferencias sin instalar nada. Consulta [procedimiento y límites](docs/informes/ENTORNO_REPRODUCIBLE_V021.md).
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
 
 ```bash
+python -m pip check
+python side_b_environment.py --check
 python -m unittest discover -s tests -v
 python verificar_evidencias.py
 python validar_integral_side_b.py
@@ -137,13 +143,13 @@ Desde PowerShell, en esta carpeta:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe app_gradio.py
 ```
 
 Abre `http://127.0.0.1:7860` si el navegador no se abre automáticamente. Para cerrar el programa, vuelve a PowerShell y pulsa **Ctrl+C**. Es una aplicación local; **no se comparte en internet**.
 
-Si ya tienes SIDE B con GitHub y las dependencias instaladas, detén Gradio y actualiza tu copia local de `master` con `git pull`. Esta etapa incorpora archivos adicionales a `app_gradio.py`; no basta con reemplazar solo la interfaz. No necesitas recrear `.venv`.
+Si ya tienes SIDE B con GitHub y las dependencias instaladas, detén Gradio y actualiza tu copia local de `master` con `git pull`. Esta etapa incorpora archivos adicionales a `app_gradio.py`; no basta con reemplazar solo la interfaz. Para esta versión se recomienda crear un entorno virtual nuevo con el lock (ver entorno experimental); no borres tu entorno anterior hasta verificar el nuevo.
 
 ## Navegación (tres pestañas)
 

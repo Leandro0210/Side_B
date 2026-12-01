@@ -29,6 +29,7 @@ from side_b_cap_explanation import compare as compare_caps, explain as explain_c
 from side_b_governance import load as load_governance, validate as validate_governance
 from side_b_complaints import ComplaintStore, CATEGORIES, ACTIONS, EVIDENCE, OUTCOMES, CONTEXT_NONE
 from side_b_independent_regression import build_report as build_independent_report, markdown as independent_markdown
+from side_b_environment import build_report as build_environment_report, markdown as environment_markdown
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -481,6 +482,14 @@ def _integral_diagnostic():
     return markdown_report(run_audit(ROOT))
 
 
+def _environment_diagnostic():
+    try:
+        report=build_environment_report(ROOT)
+        return environment_markdown(report),pd.DataFrame(report["packages"])
+    except (ValueError,KeyError,OSError,TypeError) as e:
+        return "FALLA de verificación: "+escape(str(e)),pd.DataFrame()
+
+
 def _independent_diagnostic():
     try:
         report=build_independent_report(ROOT)
@@ -814,6 +823,14 @@ def create_app():
                     integral_button=gr.Button("Comprobar SIDE B",variant="secondary")
                     integral_result=gr.Markdown()
                     integral_button.click(_integral_diagnostic,outputs=integral_result)
+                with gr.Accordion("Entorno experimental y versiones congeladas",open=False):
+                    gr.Markdown("Comprueba las versiones instaladas frente al lock de referencia. "
+                                "No instala ni actualiza paquetes. Una diferencia de parche Python se informa como aviso; "
+                                "la regresión científica sigue siendo necesaria.")
+                    environment_button=gr.Button("Comprobar entorno experimental",variant="secondary")
+                    environment_result=gr.Markdown()
+                    environment_packages=gr.Dataframe(interactive=False,label="Dependencias instaladas y esperadas")
+                    environment_button.click(_environment_diagnostic,outputs=[environment_result,environment_packages])
                 with gr.Accordion("Regresión matemática independiente · 476 posiciones",open=False):
                     gr.Markdown("Reconstrucción con Python estándar, sin reutilizar el cálculo TF-IDF, percentiles ni cupos del motor. "
                                 "Se cotejan después las referencias históricas y los candidatos elegibles del motor actual. "
