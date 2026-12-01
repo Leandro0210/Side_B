@@ -21,4 +21,5 @@ jobs:
       - run: python side_b_rubric_review.py
       - run: python side_b_weighted_exposure.py --check
       - run: python side_b_distributive_distance.py --check
+      - run: python side_b_policy_comparison.py --check
       - run: python generar_figuras_paper.py --check

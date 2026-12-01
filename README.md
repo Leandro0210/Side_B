@@ -74,6 +74,12 @@ En **Auditoría ética → Distancia distributiva respecto a los elegibles**, se
 
 Reproducción: `python side_b_distributive_distance.py --check`. Consulta [metodología y resultados](docs/informes/DISTANCIA_DISTRIBUTIVA_V014.md).
 
+### Comparación de políticas según criterios de equidad
+
+En **Auditoría ética → Comparación de políticas según criterios de equidad**, selecciona representación y criterio. Se muestran similitud textual, distancia distributiva, artistas distintos, exposición ponderada del tercil alto y puestos del tercil bajo. El análisis de dominancia identifica compromisos sin combinar métricas ni decidir automáticamente. B destaca en proporcionalidad y variedad, C en similitud y puestos bajos; el mínimo de exposición alta cambia de D (paper) a C (solo artista). Consulta [comparación y gobernanza](docs/informes/COMPARACION_ETICA_V015.md).
+
+Reproducción: `python side_b_policy_comparison.py --check`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -88,6 +94,7 @@ python side_b_ethics_closure.py
 python side_b_rubric_review.py
 python side_b_weighted_exposure.py --check
 python side_b_distributive_distance.py --check
+python side_b_policy_comparison.py --check
 python generar_figuras_paper.py --check
 ```
 

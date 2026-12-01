@@ -22,6 +22,7 @@ from validar_integral_side_b import run_audit, markdown_report
 from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
 from side_b_weighted_exposure import calculate as calculate_weighted_exposure
 from side_b_distributive_distance import calculate as calculate_distributive_distance
+from side_b_policy_comparison import (calculate as calculate_policy_comparison, CRITERIA, winners, GOVERNANCE)
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -225,6 +226,46 @@ def _distributive_view(representation_name: str, profile: str = "Todos los perfi
                  "no la distancia entre las distribuciones promedio del gráfico. Cada perfil pesa igual. ")
     note += "La referencia hereda sesgos de muestreo y cobertura; no es un objetivo acordado con los afectados."
     return fig, dist_fig, pd.DataFrame(table_rows), note
+
+
+def _policy_comparison_view(representation_name: str, criterion: str):
+    key=REPRESENTATION_CSV[REPRESENTATIONS[representation_name]]
+    rows=[r for r in calculate_policy_comparison(ROOT) if r["representation"]==key]
+    spec=CRITERIA[criterion]
+    best=winners(rows,criterion)
+    labels=[r["policy"][0] for r in rows]
+    scale=100 if criterion=="high_exposure_share" else 1
+    values=[r[criterion]*scale for r in rows]
+    fig,ax=plt.subplots(figsize=(8,3.7),layout="constrained")
+    bars=ax.bar(labels,values,color=["#159d85" if p in best else "#aebbc3" for p in labels])
+    fmt="%."+str(spec["decimals"])+"f"+("%%" if scale==100 else "")
+    ax.bar_label(bars,fmt=fmt,padding=3,fontsize=9)
+    ax.set_ylim(0,max(values)*1.2 if max(values)>0 else 1)
+    ax.set_title(spec["label"]+"\n"+_representation_label(representation_name),fontsize=11)
+    ax.set_ylabel("Porcentaje" if scale==100 else "Valor del criterio")
+    ax.spines[["top","right"]].set_visible(False)
+    table=pd.DataFrame([{
+        "Representación":_representation_label(representation_name),
+        "Política":r["policy"][0],"Puestos totales":r["total_positions"],
+        "Similitud textual (↑)":round(r["similarity_proxy"],6),
+        "Distancia media (↓)":round(r["mean_distance"],6),
+        "Artistas distintos (↑)":r["unique_artists"],
+        "Exposición alta % (↓)":round(100*r["high_exposure_share"],2),
+        "Puestos tercil bajo (↑)":r["low_positions"],
+        "No dominada": "Sí" if r["pareto_optimal"]=="true" else "No",
+        "Dominada por":r["dominated_by"].replace("|",", ") or "—",
+    } for r in rows])
+    note=("**Política destacada según el criterio: "+", ".join(best)+".** "+
+          ("Mayor" if spec["direction"]==1 else "Menor")+" valor es preferible bajo este objetivo.\n\n"+
+          "**A quién favorece:** "+spec["benefit"]+"\n\n"+
+          "**Compromiso y límite:** "+spec["tradeoff"]+"\n\n"+
+          "**Evidencia para revisar:** "+spec["review"]+"\n\n"+
+          "**Análisis multicriterio:** no dominadas = "+
+          ", ".join(r["policy"][0] for r in rows if r["pareto_optimal"]=="true")+
+          ". Una política dominada es igual o peor en los cinco objetivos elegidos y peor en al menos uno "
+          "respecto a otra. No se asignan pesos ni se elige automáticamente una política; "
+          "la frontera depende de los objetivos seleccionados. ")
+    return fig,table,note
 
 
 def _audit_cards(representation_name: str) -> str:
@@ -557,6 +598,22 @@ def create_app():
                     distance_outputs = [distance_plot, distribution_plot, distance_table, distance_note]
                     audit_rep.change(_distributive_view, distance_inputs, distance_outputs)
                     distance_profile.change(_distributive_view, distance_inputs, distance_outputs)
+                with gr.Accordion("Comparación de políticas según criterios de equidad",open=True):
+                    gr.Markdown("### ¿Qué objetivo queremos priorizar?\n"
+                                "Cinco criterios descriptivos, seis perfiles históricos, Top-10. "
+                                "No existe una puntuación ética universal.")
+                    criteria_choice=gr.Dropdown([(v["label"],k) for k,v in CRITERIA.items()],
+                                               value="similarity_proxy",label="Criterio de evaluación ética")
+                    initial_policy=_policy_comparison_view(REPRESENTATION,"similarity_proxy")
+                    policy_plot=gr.Plot(value=initial_policy[0])
+                    policy_table=gr.Dataframe(value=initial_policy[1],interactive=False,
+                                              label="Comparación multicriterio de las cuatro políticas")
+                    policy_note=gr.Markdown(value=initial_policy[2])
+                    policy_inputs=[audit_rep,criteria_choice]
+                    policy_outputs=[policy_plot,policy_table,policy_note]
+                    audit_rep.change(_policy_comparison_view,policy_inputs,policy_outputs)
+                    criteria_choice.change(_policy_comparison_view,policy_inputs,policy_outputs)
+                    gr.Markdown("**¿Quién tiene legitimidad para decidir?** "+GOVERNANCE)
                 with gr.Accordion("Calidad del catálogo · canciones ilustrativas",open=False):
                     overview=ENGINE.illustration_audit
                     no_song=int((overview["display_quality"]=="sin_ejemplo").sum())

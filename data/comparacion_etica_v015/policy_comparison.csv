@@ -1,0 +1,9 @@
+representation,policy,total_positions,similarity_proxy,mean_distance,unique_artists,high_exposure_share,low_positions,dominated_by,pareto_optimal
+original_con_muestreo,A_pop25_sin_tope,60,0.310430000,0.258521758,41,0.609995662,14,B|C|D,false
+original_con_muestreo,B_pop25_con_tope,60,0.325951000,0.081266788,46,0.431183953,19,,true
+original_con_muestreo,C_pop05_sin_tope,60,0.339983000,0.200349010,45,0.262072299,24,,true
+original_con_muestreo,D_pop05_con_tope,60,0.335616000,0.170251316,45,0.260448443,22,,true
+solo_etiquetas_artista,A_pop25_sin_tope,59,0.320928000,0.224685581,42,0.602392513,15,B|C|D,false
+solo_etiquetas_artista,B_pop25_con_tope,59,0.331502000,0.091215488,46,0.454390113,19,,true
+solo_etiquetas_artista,C_pop05_sin_tope,59,0.343217000,0.197460640,43,0.260023539,22,,true
+solo_etiquetas_artista,D_pop05_con_tope,59,0.340411000,0.177948409,43,0.269542993,21,,true
