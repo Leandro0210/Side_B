@@ -29,6 +29,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_cannot_claim_human_significance_or_public_release(self):
         r=build_review(ROOT)
+        self.assertFalse(r['estudio_humano']['evidencia_publicada'])
         self.assertFalse(r['estudio_humano']['notas_pareadas_A_C_verificadas'])
         self.assertFalse(r['estudio_humano']['consentimientos_documentados_verificados'])
         self.assertEqual(r['despliegue_publico'],'NO_AUTORIZADO')
@@ -55,11 +56,13 @@ class ReviewTests(unittest.TestCase):
             root=Path(td)
             for _,_,_,_,sources,_ in CRITERIA:
                 for rel in sources:
+                    if rel == 'data/dataset_v1/side_b_dataset.csv':
+                        continue
                     source=ROOT/rel
                     dest=root/rel
                     dest.parent.mkdir(parents=True,exist_ok=True)
                     if source.is_file():copyfile(source,dest)
-            with self.assertRaises(FileNotFoundError):
+            with self.assertRaisesRegex(ValueError, 'Faltan archivos básicos'):
                 build_review(root)
 
 
