@@ -68,6 +68,12 @@ En **Auditoría ética → Exposición ponderada por posición**, selecciona la 
 
 Reproducción sin modificar los rankings históricos: `python side_b_weighted_exposure.py --check`. Consulta [metodología y resultados](docs/informes/EXPOSICION_PONDERADA_V013.md).
 
+### Distancia distributiva respecto a los elegibles
+
+En **Auditoría ética → Distancia distributiva respecto a los elegibles**, selecciona representación y perfil. La distancia de variación total compara los tres terciles: D = 0,5 × suma de las diferencias absolutas entre exposición ponderada y proporción de candidatos elegibles. El agregado es la media de las seis distancias, no la distancia entre distribuciones promedio. B es la más próxima a esta referencia en ambos modos; no implica justicia universal ni un criterio acordado con los afectados.
+
+Reproducción: `python side_b_distributive_distance.py --check`. Consulta [metodología y resultados](docs/informes/DISTANCIA_DISTRIBUTIVA_V014.md).
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -81,6 +87,7 @@ python side_b_risk_register.py
 python side_b_ethics_closure.py
 python side_b_rubric_review.py
 python side_b_weighted_exposure.py --check
+python side_b_distributive_distance.py --check
 python generar_figuras_paper.py --check
 ```
 

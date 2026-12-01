@@ -21,6 +21,7 @@ from side_b_dashboard_core import (
 from validar_integral_side_b import run_audit, markdown_report
 from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
 from side_b_weighted_exposure import calculate as calculate_weighted_exposure
+from side_b_distributive_distance import calculate as calculate_distributive_distance
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -169,6 +170,61 @@ def _weighted_view(representation_name: str, profile: str = "Todos los perfiles"
             "Se muestran los tres terciles y las cuatro políticas, sin decisiones de supervisión. "
             "La atención es supuesta; no representa clics ni escuchas reales.")
     return fig, table, note
+
+
+def _distributive_view(representation_name: str, profile: str = "Todos los perfiles"):
+    by_profile, overall = calculate_distributive_distance(ROOT)
+    key = REPRESENTATION_CSV[REPRESENTATIONS[representation_name]]
+    all_profiles = profile == "Todos los perfiles"
+    rows = overall if all_profiles else by_profile
+    data = pd.DataFrame([r for r in rows if r["representation"] == key
+                         and (all_profiles or r["profile"] == profile)]).sort_values("policy")
+    if len(data) != 4:
+        raise ValueError("Perfil distributivo no reconocido")
+    field = "mean_distance" if all_profiles else "distance"
+    codes = data.policy.str[0].tolist()
+    label = _representation_label(representation_name)
+    fig, ax = plt.subplots(figsize=(8,3.4), layout="constrained")
+    bars = ax.bar(codes, data[field], color=["#159d85" if v == data[field].min()
+                                             else "#aebbc3" for v in data[field]])
+    ax.bar_label(bars, fmt="%.3f", padding=3)
+    ax.set_ylim(0,1.05)
+    ax.set_ylabel("Distancia (0 a 1)")
+    ax.set_title(("Media de seis perfiles" if all_profiles else profile) +
+                 " · distancia distributiva\n" + label, fontsize=11)
+    ax.spines[["top","right"]].set_visible(False)
+    dist_fig, bx = plt.subplots(figsize=(8,3.7), layout="constrained")
+    labels = ["Elegibles", *codes]
+    bottom = np.zeros(5)
+    for g in GROUPS:
+        vals = 100*np.array([data.iloc[0]["eligible_share_"+g], *data["exposure_share_"+g]])
+        bx.bar(labels, vals, bottom=bottom, color=GROUP_COLORS[g], label=GROUP_LABELS[g])
+        bottom += vals
+    bx.set_ylim(0,100)
+    bx.set_ylabel("Proporción (%)")
+    bx.set_title(("Promedio de distribuciones por perfil" if all_profiles else profile) +
+                 " · referencia y exposición\n" + label, fontsize=11)
+    bx.legend(ncol=3, frameon=False, fontsize=9)
+    bx.spines[["top","right"]].set_visible(False)
+    table_rows = []
+    for r in data.to_dict("records"):
+        for g in GROUPS:
+            entry = {"Representación":label,"Perfil":profile,"Política":r["policy"][0],
+                     "Tercil":GROUP_LABELS[g], "% elegibles":round(100*r["eligible_share_"+g],2),
+                     "% exposición ponderada":round(100*r["exposure_share_"+g],2),
+                     "Distancia de política":round(r[field],6)}
+            if not all_profiles:
+                entry["Artistas elegibles del tercil"] = r["eligible_"+g]
+                entry["Total elegibles"] = r["eligible_total"]
+            table_rows.append(entry)
+    note = ("**" + label + " · " + profile + " · Top-10 histórico.** "
+            "D = mitad de la suma de diferencias absolutas entre exposición ponderada y proporción elegible. "
+            "Menor distancia significa mayor proximidad a esta referencia, no equidad universal. ")
+    if all_profiles:
+        note += ("La distancia mostrada es la media de las seis distancias individuales, "
+                 "no la distancia entre las distribuciones promedio del gráfico. Cada perfil pesa igual. ")
+    note += "La referencia hereda sesgos de muestreo y cobertura; no es un objetivo acordado con los afectados."
+    return fig, dist_fig, pd.DataFrame(table_rows), note
 
 
 def _audit_cards(representation_name: str) -> str:
@@ -485,6 +541,22 @@ def create_app():
                     weighted_outputs = [weighted_plot, weighted_table, weighted_note]
                     audit_rep.change(_weighted_view, weighted_inputs, weighted_outputs)
                     weighted_profile.change(_weighted_view, weighted_inputs, weighted_outputs)
+                with gr.Accordion("Distancia distributiva respecto a los elegibles",open=True):
+                    gr.Markdown("### ¿Qué política se acerca más a la composición elegible?\n"
+                                "Se compara la exposición ponderada de los tres terciles con sus proporciones "
+                                "entre candidatos elegibles. No es una certificación de justicia.")
+                    distance_profile = gr.Dropdown(["Todos los perfiles", *ENGINE.profiles],
+                                                    value="Todos los perfiles", label="Perfil de distancia distributiva")
+                    initial_distance = _distributive_view(REPRESENTATION)
+                    distance_plot = gr.Plot(value=initial_distance[0])
+                    distribution_plot = gr.Plot(value=initial_distance[1])
+                    distance_table = gr.Dataframe(value=initial_distance[2], interactive=False,
+                                                   label="Distribución elegible y exposición por política")
+                    distance_note = gr.Markdown(value=initial_distance[3])
+                    distance_inputs = [audit_rep, distance_profile]
+                    distance_outputs = [distance_plot, distribution_plot, distance_table, distance_note]
+                    audit_rep.change(_distributive_view, distance_inputs, distance_outputs)
+                    distance_profile.change(_distributive_view, distance_inputs, distance_outputs)
                 with gr.Accordion("Calidad del catálogo · canciones ilustrativas",open=False):
                     overview=ENGINE.illustration_audit
                     no_song=int((overview["display_quality"]=="sin_ejemplo").sum())
