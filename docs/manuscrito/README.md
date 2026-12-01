@@ -2,7 +2,7 @@
 
 ## Retirada y versión vigente
 
-Las ediciones PDF y Word anteriores se retiran del árbol vigente por contener resultados humanos cuya autorización de difusión no ha sido acreditada. La edición revisada sin esos resultados debe incorporarse en `docs/manuscrito/SIDE_B_Articulo_Cientifico_Revista_3i.pdf`. Hasta incorporar y comprobar el archivo, no hay PDF público vigente en esta rama. El Word anterior no debe distribuirse.
+Las ediciones PDF y Word anteriores se retiran del árbol vigente por contener resultados humanos cuya autorización de difusión no ha sido acreditada. La [edición revisada sin esos resultados](SIDE_B_Articulo_Cientifico_Revista_3i.pdf) se incorporó en el commit `fee22ea`. Su blob Git verificado es `5726e02bd3c2cb414f7fa5449e512d7a82184a88`. El Word anterior no debe distribuirse.
 
 La decisión se documenta en [nota de retirada](../informes/ESTUDIO_EXPLORATORIO_V08.md). La revisión de copias históricas y permisos se mantiene pendiente; la retirada del árbol no elimina el historial de Git.
 

@@ -12,7 +12,7 @@ SIDE B permite investigar cómo el peso de la popularidad modifica la exposició
 
 | Recurso | Acceso |
 |---|---|
-| Artículo científico | [Nota de versión y estado del PDF](docs/manuscrito/README.md) |
+| Artículo científico (PDF) | [Abrir edición sin resultados humanos](docs/manuscrito/SIDE_B_Articulo_Cientifico_Revista_3i.pdf) |
 | Notas de versión del manuscrito | [Documentación editorial](docs/manuscrito/README.md) |
 | Dataset (576 grabaciones y 72 artistas) | [CSV](data/dataset_v1/side_b_dataset.csv) · [Diccionario](docs/DICCIONARIO_DATOS.md) |
 | Resultados de las cuatro políticas | [Ablación](data/auditoria_v0_1/ablation_overall.csv) · [Por perfil](data/auditoria_v0_1/ablation_by_profile.csv) · [Robustez](data/robustez_v0_2/robustness_overall.csv) |
@@ -189,4 +189,4 @@ Para comprobar la revisión, las figuras reproducibles y sus fuentes:
 - [Plan de figuras y tablas del paper](docs/guias/PLAN_FIGURAS_TABLAS_PAPER.md)
 - [Guía de formato Revista 3i](docs/guias/FORMATO_PAPER_REVISTA_3I.md)
 
-**Manuscrito académico:** consulta las [notas de versión](docs/manuscrito/README.md). Las ediciones anteriores fueron retiradas del árbol vigente; la edición sin resultados humanos debe incorporarse en la ruta indicada. No atribuir puntuaciones humanas ni afirmar consentimientos inexistentes.
+**Manuscrito académico:** consulta las [notas de versión](docs/manuscrito/README.md). Las ediciones anteriores fueron retiradas del árbol vigente; el [PDF vigente sin resultados humanos](docs/manuscrito/SIDE_B_Articulo_Cientifico_Revista_3i.pdf) está disponible. No atribuir puntuaciones humanas ni afirmar consentimientos inexistentes.
