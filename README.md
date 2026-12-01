@@ -88,6 +88,10 @@ En **Auditoría ética → Explicabilidad individual del efecto de los cupos**, 
 
 En **Auditoría ética → Gobernanza, stakeholders y reutilización de datos**, consulta actores, matriz RACI, procedencia por columna y límites de los controles. El catálogo combina metadatos básicos CC0 y etiquetas suplementarias de MusicBrainz CC BY-NC-SA 3.0, además de conteos agregados de ListenBrainz. No atribuir una licencia CC0 o CC BY 4.0 al dataset completo. Véase [aviso de datos y condiciones](docs/gobernanza/AVISO_REUTILIZACION.md) y [registro verificable](docs/gobernanza/registro_v017.json). El RACI es una propuesta, no evidencia de participación. Reproducción: `python side_b_governance.py --check`.
 
+### Reclamaciones y escalamiento
+
+En **Auditoría ética → Reclamaciones y escalamiento**, el supervisor local registra categorías y contexto opcional del catálogo; las prioridades altas y críticas se escalan al crear el expediente. Configura `SIDEB_REVIEW_TOKEN` (16+ caracteres) antes de iniciar la app. Cada consulta o acción exige la clave. El historial firmado se guarda en `data/supervision/reclamaciones.json` (ignorado por Git), separado del ranking. No introducir información privada ni crear casos reales para la defensa. El [protocolo](docs/gobernanza/RECLAMACIONES_V018.md) describe los plazos propuestos y límites. Verificación sintética aislada: `python side_b_complaints.py --check`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -105,6 +109,7 @@ python side_b_distributive_distance.py --check
 python side_b_policy_comparison.py --check
 python side_b_cap_explanation.py --check
 python side_b_governance.py --check
+python side_b_complaints.py --check
 python generar_figuras_paper.py --check
 ```
 

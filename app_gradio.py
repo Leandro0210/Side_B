@@ -25,9 +25,11 @@ from side_b_distributive_distance import calculate as calculate_distributive_dis
 from side_b_policy_comparison import (calculate as calculate_policy_comparison, CRITERIA, winners, GOVERNANCE)
 from side_b_cap_explanation import compare as compare_caps, explain as explain_cap
 from side_b_governance import load as load_governance, validate as validate_governance
+from side_b_complaints import ComplaintStore, CATEGORIES, ACTIONS, EVIDENCE, OUTCOMES, CONTEXT_NONE
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
+COMPLAINTS = ComplaintStore(ENGINE)
 POL_A, POL_B, POL_C, POL_D = list(POLICIES)
 REPRESENTATION = next(label for label, mode in REPRESENTATIONS.items() if mode == "with_sampling")
 REPRESENTATION_LABELS = {
@@ -507,6 +509,44 @@ def _oversight_history(access_token):
         return f"No se pudo verificar el historial: {escape(str(e))}",pd.DataFrame(),gr.update(value="")
 
 
+def _complaint_tables(token, case_id=None):
+    cases=COMPLAINTS.cases(token)
+    summary=pd.DataFrame([{"Caso":r["case_id"],"Categoría":r["category"],"Prioridad":r["priority"],
+                           "Estado":r["state"],"Rol previsto":r["owner"],"Perfil":r["profile"],
+                           "Representación":r["representation"],"Política":r["policy"],
+                           "Artista (MBID)":r["artist_mbid"],"Objetivo de revisión UTC":r["target_utc"],
+                           "Vencido":"Sí" if r["overdue"] else "No"} for r in cases])
+    history=pd.DataFrame([{k:r[k] for k in ("sequence","case_id","timestamp_utc","action","state",
+                           "reason","evidence","outcome")} for r in COMPLAINTS.history(token,case_id)])
+    return summary,history
+
+
+def _complaint_register(category,profile,representation,policy,artist_id,token):
+    try:
+        cid=COMPLAINTS.register(category,profile,representation,policy,artist_id,token)
+        summary,history=_complaint_tables(token,cid)
+        return "Expediente local registrado: "+cid,summary,history,cid,gr.update(value="")
+    except (ValueError,OSError,PermissionError) as e:
+        return "No se pudo registrar: "+escape(str(e)),pd.DataFrame(),pd.DataFrame(),"",gr.update(value="")
+
+
+def _complaint_transition(cid,action,reason,evidence,outcome,token):
+    try:
+        state=COMPLAINTS.transition(cid.strip(),action,reason,evidence,outcome,token)
+        summary,history=_complaint_tables(token,cid.strip())
+        return "Estado registrado: "+state+". No modifica el ranking.",summary,history,gr.update(value="")
+    except (ValueError,OSError,PermissionError) as e:
+        return "No se pudo registrar: "+escape(str(e)),pd.DataFrame(),pd.DataFrame(),gr.update(value="")
+
+
+def _complaint_history(cid,token):
+    try:
+        summary,history=_complaint_tables(token,cid.strip() or None)
+        return "Historial local verificado. No acredita identidades ni completitud externa.",summary,history,gr.update(value="")
+    except (ValueError,OSError,PermissionError) as e:
+        return "No se pudo consultar: "+escape(str(e)),pd.DataFrame(),pd.DataFrame(),gr.update(value="")
+
+
 def _risk_table():
     """Vista breve; el diagnóstico de los controles se ejecuta a petición."""
     risks = load_risks(ROOT)
@@ -774,6 +814,43 @@ def create_app():
                     history_button.click(_oversight_history,[supervisor_secret],
                                          [supervisor_result,supervisor_history,supervisor_secret])
                     gr.Markdown("**Efecto de cada acción:** «Bloquear en demo» excluye al artista en el perfil y política elegidos; «Aprobar» revierte ese bloqueo; «Solicitar revisión» registra la solicitud sin cambiar el ranking. Las modificaciones del archivo firmado generan una alerta y detienen la aplicación de bloqueos. No uses nombres personales como alias.")
+                with gr.Accordion("Reclamaciones y escalamiento",open=False):
+                    gr.Markdown("**Registro local mediado por el supervisor.** No es un canal público ni un servicio de atención real. "
+                                "No introduzcas nombres, contactos, relatos humanos ni datos privados. "
+                                "Alta y crítica se escalan al registrar; los roles y plazos son propuestas, no notificaciones reales. "
+                                "La clave local protege escritura y consulta; sin clave no se accede a los expedientes.")
+                    complaint_token=gr.Textbox(label="Clave local de supervisión",type="password")
+                    complaint_category=gr.Dropdown(list(CATEGORIES),value=list(CATEGORIES)[0],label="Categoría")
+                    with gr.Row():
+                        complaint_profile=gr.Dropdown([CONTEXT_NONE,*ENGINE.profiles],value=CONTEXT_NONE,label="Perfil")
+                        complaint_rep=gr.Dropdown([CONTEXT_NONE,*REPRESENTATIONS.values()],value=CONTEXT_NONE,label="Representación")
+                        complaint_policy=gr.Dropdown([CONTEXT_NONE,*POLICIES],value=CONTEXT_NONE,label="Política")
+                    complaint_artist=gr.Dropdown([(CONTEXT_NONE,CONTEXT_NONE)]+
+                        [(str(r.artist_name),str(r.artist_mbid)) for r in ENGINE.catalog.itertuples(index=False)],
+                        value=CONTEXT_NONE,label="Artista público del catálogo (opcional)")
+                    complaint_create=gr.Button("Registrar expediente local")
+                    complaint_id=gr.Textbox(label="Identificador de caso para revisión o consulta")
+                    complaint_action=gr.Dropdown(list(ACTIONS),value=ACTIONS[0],label="Acción de revisión")
+                    complaint_reason=gr.Textbox(label="Justificación técnica sin datos privados",lines=1)
+                    complaint_evidence=gr.Dropdown(list(EVIDENCE),value=EVIDENCE[0],label="Fuente de evidencia")
+                    complaint_outcome=gr.Dropdown([("", ""),*[(x,x) for x in OUTCOMES]],value="",label="Resultado (solo al resolver)")
+                    with gr.Row():
+                        complaint_save=gr.Button("Registrar decisión")
+                        complaint_read=gr.Button("Consultar / verificar historial")
+                    complaint_result=gr.Markdown()
+                    complaint_summary=gr.Dataframe(interactive=False,label="Expedientes locales autorizados")
+                    complaint_events=gr.Dataframe(interactive=False,label="Eventos firmados del caso")
+                    complaint_create.click(_complaint_register,
+                        [complaint_category,complaint_profile,complaint_rep,complaint_policy,complaint_artist,complaint_token],
+                        [complaint_result,complaint_summary,complaint_events,complaint_id,complaint_token])
+                    complaint_save.click(_complaint_transition,
+                        [complaint_id,complaint_action,complaint_reason,complaint_evidence,complaint_outcome,complaint_token],
+                        [complaint_result,complaint_summary,complaint_events,complaint_token])
+                    complaint_read.click(_complaint_history,[complaint_id,complaint_token],
+                        [complaint_result,complaint_summary,complaint_events,complaint_token])
+                    gr.Markdown("Resolver o reabrir no bloquea artistas ni certifica que el incidente esté mitigado. "
+                                "Si corresponde, el supervisor debe registrar por separado una intervención en la demo. "
+                                "Ante privacidad o manipulación: detener la actividad afectada y conservar evidencia privada.")
                 with gr.Accordion("Detalles de metodología y pruebas de robustez",open=False):
                     gr.Markdown("El modelo puntúa artistas con **TF-IDF de etiquetas + similitud coseno**. "
                                 "Las cuatro políticas A/B/C/D combinan un peso de popularidad diferente con o sin límites por grupo. "

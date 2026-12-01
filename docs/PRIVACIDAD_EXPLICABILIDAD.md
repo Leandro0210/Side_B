@@ -8,6 +8,8 @@
 - **Supervisión local:** el auditor usa un alias y un motivo; el registro se guarda en `data/supervision/` (excluido de Git), con firma HMAC de integridad y clave en variable de entorno. No se deben incluir nombres, contactos ni datos personales en esos campos.
 - **Retención recomendada:** no difundir evidencia humana sin autorización verificable. Custodiar temporalmente cualquier evidencia existente fuera de GitHub, con acceso limitado al autor y responsable académico; acordar en privado finalidad, permisos y plazo de conservación o eliminación. No publicar formularios ni detalles de participantes.
 
+- **Reclamaciones locales:** expedientes estructurados sin identidad del reclamante, contexto opcional de metadatos públicos y justificación técnica minimizada. El registro firmado `data/supervision/reclamaciones.json` está excluido de Git y requiere clave para consultar o escribir. No introducir datos personales ni relatos; no garantiza anonimización de texto libre. Custodia, acceso, retención y eliminación deben acordarse antes de usar casos reales. Ver [protocolo](gobernanza/RECLAMACIONES_V018.md).
+
 ## Explicación fiel de cada recomendación
 
 El ranking compara etiquetas musicales de **artistas** con el perfil seleccionado mediante TF-IDF y similitud coseno. El score suma:
