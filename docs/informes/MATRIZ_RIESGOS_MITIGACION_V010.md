@@ -1,5 +1,7 @@
 # SIDE B — Registro de riesgos y mitigación v0.10
 
+**Actualización v0.19:** consulta [evaluación residual y criterios verificables](RIESGOS_RESIDUALES_V019.md). Se preserva esta versión como referencia histórica; la matriz CSV actualiza mitigaciones sin cambiar las prioridades iniciales.
+
 ## Propósito
 
 Identificar, priorizar y asignar medidas a riesgos éticos y técnicos del prototipo local SIDE B, con trazabilidad entre **riesgo → medida → evidencia → responsable → pendiente**. Esta matriz es un instrumento de gobernanza académica; **no certifica ausencia de sesgos, seguridad de producción ni cumplimiento jurídico**.

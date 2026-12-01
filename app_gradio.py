@@ -20,6 +20,8 @@ from side_b_dashboard_core import (
 )
 from validar_integral_side_b import run_audit, markdown_report
 from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
+from side_b_residual_risks import (load as load_residual, validate as validate_residual,
+                                  evaluate as evaluate_residual, markdown as residual_markdown)
 from side_b_weighted_exposure import calculate as calculate_weighted_exposure
 from side_b_distributive_distance import calculate as calculate_distributive_distance
 from side_b_policy_comparison import (calculate as calculate_policy_comparison, CRITERIA, winners, GOVERNANCE)
@@ -558,7 +560,26 @@ def _risk_table():
 
 
 def _risk_diagnostic():
-    return risk_markdown(evaluate_risks(ROOT))
+    return residual_markdown(evaluate_residual(ROOT))
+
+
+def _residual_table():
+    rows=validate_residual(load_residual(ROOT),ROOT)
+    return pd.DataFrame([{"ID":r["id"],"Prioridad inicial":r["initial_probability"]*r["initial_impact"],
+                          "Residual provisional":r["residual_priority"],"Justificación":r["justification"],
+                          "Responsable":r["owner"],"Decisión":"Pendiente de revisión humana"}
+                         for r in sorted(rows,key=lambda r:(-r["residual_priority"],r["id"]))])
+
+
+def _residual_detail(rid):
+    row=next(r for r in validate_residual(load_residual(ROOT),ROOT) if r["id"]==rid)
+    table=pd.DataFrame([{"Criterio":g["id"],"Condición":g["criterion"],"Evidencia requerida":g["required_evidence"],
+                         "Estado":"Pendiente"} for g in row["closure_criteria"]])
+    note=("**Controles documentados:** "+row["mitigations"]+"\n\n"+
+          "**Riesgo que permanece:** "+row["justification"]+"\n\n"+
+          "**Decisión:** pendiente; "+row["approval_role"]+"; revisión: "+row["review_role"]+
+          ". La referencia inicial se conserva provisionalmente. No se afirma reducción cuantificada.")
+    return note,table
 
 
 def _robustness(profile,representation_name):
@@ -888,13 +909,21 @@ def create_app():
                                 "Consulta `docs/PRIVACIDAD_EXPLICABILIDAD.md` antes de compartir o publicar resultados.")
                     gr.Markdown("**Prioridades iniciales** (ordenadas de mayor a menor):")
                     gr.Dataframe(value=_risk_table(),label="Registro de riesgos y tareas",interactive=False)
+                    gr.Markdown("**Riesgo residual:** referencia conservadora provisional, sin reestimación de probabilidad o impacto. "
+                                "Los controles técnicos no son criterios de cierre por sí solos.")
+                    gr.Dataframe(value=_residual_table(),label="Riesgos iniciales y residuales",interactive=False)
+                    residual_id=gr.Dropdown([f"R{i:02d}" for i in range(1,12)],value="R01",label="Riesgo para revisar criterios de cierre")
+                    initial_residual=_residual_detail("R01")
+                    residual_note=gr.Markdown(value=initial_residual[0])
+                    residual_gates=gr.Dataframe(value=initial_residual[1],interactive=False,label="Criterios y evidencias de cierre")
+                    residual_id.change(_residual_detail,residual_id,[residual_note,residual_gates])
                     check_risk_button=gr.Button("Verificar controles y tareas pendientes",variant="secondary")
                     check_risk_result=gr.Markdown()
                     check_risk_button.click(_risk_diagnostic,outputs=check_risk_result)
                     gr.Markdown("**Cómo interpretarlo:** `PARCIAL` significa que existen controles técnicos "
                                 "pero quedan medidas pendientes; `PENDIENTE` exige comprobación adicional; "
                                 "`FALLA` requiere corregir una prueba. El despliegue público no está autorizado. "
-                                "Ver `docs/informes/MATRIZ_RIESGOS_MITIGACION_V010.md`.")
+                                "Ver `docs/informes/RIESGOS_RESIDUALES_V019.md`.")
         gr.Markdown("<small>SIDE B · Prototipo académico local · Sin reproducción de audio · Sin acceso a cuentas de música.</small>")
     return app
 

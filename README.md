@@ -92,6 +92,10 @@ En **Auditoría ética → Gobernanza, stakeholders y reutilización de datos**,
 
 En **Auditoría ética → Reclamaciones y escalamiento**, el supervisor local registra categorías y contexto opcional del catálogo; las prioridades altas y críticas se escalan al crear el expediente. Configura `SIDEB_REVIEW_TOKEN` (16+ caracteres) antes de iniciar la app. Cada consulta o acción exige la clave. El historial firmado se guarda en `data/supervision/reclamaciones.json` (ignorado por Git), separado del ranking. No introducir información privada ni crear casos reales para la defensa. El [protocolo](docs/gobernanza/RECLAMACIONES_V018.md) describe los plazos propuestos y límites. Verificación sintética aislada: `python side_b_complaints.py --check`.
 
+### Riesgos residuales y criterios verificables
+
+En **Auditoría ética → Privacidad, riesgos y límites del proyecto**, consulta la comparación inicial/residual y selecciona un riesgo para ver sus criterios de cierre. La referencia residual mantiene provisionalmente las prioridades iniciales: 11 abiertos, 5 altos, 22 criterios pendientes; no hay reducción cuantificada ni aceptación automática. Consulta [evaluación residual](docs/informes/RIESGOS_RESIDUALES_V019.md). Reproducción: `python side_b_residual_risks.py --check`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -110,6 +114,7 @@ python side_b_policy_comparison.py --check
 python side_b_cap_explanation.py --check
 python side_b_governance.py --check
 python side_b_complaints.py --check
+python side_b_residual_risks.py --check
 python generar_figuras_paper.py --check
 ```
 

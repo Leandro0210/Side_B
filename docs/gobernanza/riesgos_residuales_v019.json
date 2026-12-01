@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-01",
+  "scope": "Prototipo académico local; evaluación residual provisional de planificación, no medición empírica",
+  "method": "Conservar P e I iniciales como referencia conservadora provisional mientras no haya evidencia suficiente para reestimarlas; no son límite superior estadístico.",
+  "approved": false,
+  "public_deployment_authorized": false,
+  "risks": [
+    {
+      "id": "R01",
+      "initial_probability": 4,
+      "initial_impact": 4,
+      "residual_probability": 4,
+      "residual_impact": 4,
+      "residual_priority": 16,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "La exposición ponderada y los compromisos A/B/C/D están cuantificados, pero no hay criterio normativo acordado ni evidencia de beneficio real.",
+      "mitigations": "Comparación multicriterio, exposición ponderada, distancia y traza de cupos en ambas representaciones.",
+      "technical_checks": [
+        "consistencia_ablacion",
+        "reproduccion_48_escenarios",
+        "comparacion_multicriterio",
+        "traza_cupos"
+      ],
+      "evidence": [
+        "docs/informes/COMPARACION_ETICA_V015.md",
+        "docs/informes/EXPLICABILIDAD_CUPOS_V016.md"
+      ],
+      "owner": "Equipo de modelos",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R01-C01",
+          "criterion": "Acordar criterio, población, umbral y responsable antes de evaluar; registrar objeciones de oyentes y artistas.",
+          "required_evidence": "Acta de consulta y aprobación independiente, criterio y umbral versionados.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R01-C02",
+          "criterion": "Contrastar pertinencia por perfil y exposición por tercil con evaluación humana autorizada; verificar el umbral acordado en ambos modos.",
+          "required_evidence": "Protocolo, denominadores, métricas por perfil y dictamen firmado.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "initial_probability": 5,
+      "initial_impact": 3,
+      "residual_probability": 5,
+      "residual_impact": 3,
+      "residual_priority": 15,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "499/576 grabaciones sin género, 311/576 sin oyentes y 78/576 sin duración: los respaldos no resuelven los faltantes.",
+      "mitigations": "Inventario de variables, procedencia, reporte de calidad y avisos de ausencia.",
+      "technical_checks": [
+        "catalogo",
+        "calidad_faltantes",
+        "gobernanza"
+      ],
+      "evidence": [
+        "docs/DICCIONARIO_DATOS.md",
+        "data/dataset_v1/quality_report.json",
+        "docs/gobernanza/AVISO_REUTILIZACION.md"
+      ],
+      "owner": "Responsable de datos",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R02-C01",
+          "criterion": "Auditar faltantes por género y subgrupo con denominadores y fuente; contrastar errores en una muestra definida antes de revisar.",
+          "required_evidence": "Informe de cobertura y muestra de contraste documentada.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R02-C02",
+          "criterion": "Acordar límites de faltantes y errores según finalidad; verificar que se cumplen o restringir explícitamente el alcance.",
+          "required_evidence": "Criterios aprobados y reporte de aceptación independiente.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "initial_probability": 4,
+      "initial_impact": 2,
+      "residual_probability": 4,
+      "residual_impact": 2,
+      "residual_priority": 8,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "Se corrigieron ejemplos mediante metadatos; queda un artista sin ejemplo y no existe comprobación por escucha.",
+      "mitigations": "Control de grabaciones ilustrativas y posibilidad de reclamación.",
+      "technical_checks": [
+        "catalogo",
+        "calidad_grabaciones_ilustrativas",
+        "reclamaciones_sinteticas"
+      ],
+      "evidence": [
+        "docs/informes/CALIDAD_CATALOGO_V09.md",
+        "docs/gobernanza/RECLAMACIONES_V018.md"
+      ],
+      "owner": "Responsable de catálogo",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R03-C01",
+          "criterion": "Revisar por escucha todos los ejemplos visibles (o retirar los no verificables); registrar resultado por artista.",
+          "required_evidence": "Lista de revisión musical con denominador y fuente autorizada.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R03-C02",
+          "criterion": "Resolver el ejemplo faltante o mantenerlo explícitamente sin canción; comprobar cero ejemplos conocidos no aptos visibles.",
+          "required_evidence": "Informe editorial, segunda revisión y prueba de visualización.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "initial_probability": 3,
+      "initial_impact": 4,
+      "residual_probability": 3,
+      "residual_impact": 4,
+      "residual_priority": 12,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "La clave compartida y HMAC funcionan localmente, pero no acreditan identidades, separación de funciones ni independencia.",
+      "mitigations": "Supervisión, expedientes firmados, validación de permisos y RACI propuesto.",
+      "technical_checks": [
+        "supervision_hmac",
+        "reclamaciones_sinteticas",
+        "gobernanza"
+      ],
+      "evidence": [
+        "docs/informes/CONTROLES_ETICOS_SEGURIDAD.md",
+        "docs/gobernanza/RECLAMACIONES_V018.md"
+      ],
+      "owner": "Responsable de seguridad",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R04-C01",
+          "criterion": "Asignar responsables y permisos individuales; probar separación de funciones, revocación y rechazo de accesos indebidos.",
+          "required_evidence": "Matriz de permisos aplicada y pruebas de acceso revisadas.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R04-C02",
+          "criterion": "Auditar el flujo de decisiones y escalamiento con revisión independiente; documentar conflictos de interés.",
+          "required_evidence": "Acta de revisión y acciones correctivas verificadas.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "initial_probability": 3,
+      "initial_impact": 4,
+      "residual_probability": 3,
+      "residual_impact": 4,
+      "residual_priority": 12,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "El árbol vigente excluye evidencia humana, pero no se acredita autorización, retención ni revisión de copias anteriores.",
+      "mitigations": "Retirada, rutas privadas ignoradas, minimización y registro local protegido.",
+      "technical_checks": [
+        "privacidad_publicacion",
+        "reclamaciones_sinteticas",
+        "gobernanza"
+      ],
+      "evidence": [
+        "docs/PRIVACIDAD_EXPLICABILIDAD.md",
+        "docs/informes/ESTUDIO_EXPLORATORIO_V08.md"
+      ],
+      "owner": "Responsable de datos",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R05-C01",
+          "criterion": "Inventariar y revisar las copias, historial y permisos de acceso; resolver difusión no autorizada sin afirmar borrado no comprobado.",
+          "required_evidence": "Acta privada de revisión y registro de acciones sobre copias y accesos.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R05-C02",
+          "criterion": "Acordar finalidad, autorizaciones y retención antes de reutilizar información humana; verificar cero archivos privados en la versión a distribuir.",
+          "required_evidence": "Registro privado de permisos y revisión de publicación versionada.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "initial_probability": 4,
+      "initial_impact": 4,
+      "residual_probability": 4,
+      "residual_impact": 4,
+      "residual_priority": 16,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "Se retiraron los relatos de la edición vigente, pero no se ha acreditado permiso de difusión ni control de copias históricas.",
+      "mitigations": "Retirada y separación estricta de evidencia computacional y humana.",
+      "technical_checks": [
+        "privacidad_publicacion",
+        "evidencia_humana"
+      ],
+      "evidence": [
+        "docs/informes/ESTUDIO_EXPLORATORIO_V08.md",
+        "docs/PRIVACIDAD_EXPLICABILIDAD.md"
+      ],
+      "owner": "Auditor ético",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R06-C01",
+          "criterion": "Verificar en privado autorizaciones aplicables y revisar copias históricas; conservar retirada si no existe autorización suficiente.",
+          "required_evidence": "Registro privado de autorización o decisión de no reutilización y tratamiento de copias.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R06-C02",
+          "criterion": "Si se propone una nueva evaluación A/C, usar respuestas originales por candidato con consentimiento y denominadores; nunca reconstruir notas desde relatos.",
+          "required_evidence": "Protocolo aprobado, datos autorizados y auditoría de procedencia; si no se realiza, no afirmar preferencias humanas.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "initial_probability": 4,
+      "initial_impact": 3,
+      "residual_probability": 4,
+      "residual_impact": 3,
+      "residual_priority": 12,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "47/72 artistas corresponden a US o GB y no hay artistas con país BO en la muestra; no hay marco poblacional validado.",
+      "mitigations": "Descripción de muestreo, procedencia y límites de generalización.",
+      "technical_checks": [
+        "calidad_faltantes",
+        "gobernanza"
+      ],
+      "evidence": [
+        "docs/DICCIONARIO_DATOS.md",
+        "data/dataset_v1/quality_report.json"
+      ],
+      "owner": "Responsable de datos",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R07-C01",
+          "criterion": "Definir población objetivo, marco de muestreo y cobertura regional, cultural e idiomática; medir inclusión por estrato.",
+          "required_evidence": "Diseño muestral y tabla de cobertura con denominadores.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R07-C02",
+          "criterion": "Acordar criterios de representatividad para la finalidad y contrastar con muestra independiente; si no se cumplen, limitar las inferencias.",
+          "required_evidence": "Comparación externa y revisión documentada del alcance.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "initial_probability": 3,
+      "initial_impact": 5,
+      "residual_probability": 3,
+      "residual_impact": 5,
+      "residual_priority": 15,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "La app está limitada a localhost; no se acredita autenticación de producción, seguridad externa ni permiso completo de reutilización.",
+      "mitigations": "Restricción local, gobernanza de datos y protocolo de incidentes.",
+      "technical_checks": [
+        "privacidad_publicacion",
+        "supervision_hmac",
+        "gobernanza",
+        "reclamaciones_sinteticas"
+      ],
+      "evidence": [
+        "docs/informes/CONTROLES_ETICOS_SEGURIDAD.md",
+        "docs/gobernanza/AVISO_REUTILIZACION.md"
+      ],
+      "owner": "Responsable de despliegue",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R08-C01",
+          "criterion": "Antes de cualquier despliegue compartido, verificar autenticación individual, TLS, cifrado, límites, pruebas de seguridad y respuesta a incidentes.",
+          "required_evidence": "Informe de seguridad independiente y ensayo de contención.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R08-C02",
+          "criterion": "Resolver licencias y términos pendientes, obtener autorizaciones aplicables, asignar roles y aprobar alcance de operación.",
+          "required_evidence": "Revisión jurídica o de condiciones documentada y decisión humana explícita; sin ella mantener local.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "initial_probability": 3,
+      "initial_impact": 4,
+      "residual_probability": 3,
+      "residual_impact": 4,
+      "residual_priority": 12,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "Las cadenas HMAC detectan cambios internos, no garantizan detectar borrado total o truncamiento final ni recuperación de la clave.",
+      "mitigations": "Escritura atómica y cadenas separadas de decisiones y reclamaciones.",
+      "technical_checks": [
+        "supervision_hmac",
+        "reclamaciones_sinteticas"
+      ],
+      "evidence": [
+        "docs/informes/CONTROLES_ETICOS_SEGURIDAD.md",
+        "docs/gobernanza/RECLAMACIONES_V018.md"
+      ],
+      "owner": "Responsable de seguridad",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R09-C01",
+          "criterion": "Definir custodia de clave, respaldo cifrado y anclaje externo de ambos historiales; comprobar detección de pérdida o truncamiento.",
+          "required_evidence": "Procedimiento y ensayo de pérdida controlada.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R09-C02",
+          "criterion": "Restaurar ambos registros en entorno aislado con clave custodiada y cotejar recuentos y firmas con el anclaje independiente.",
+          "required_evidence": "Acta de restauración exitosa y responsable asignado.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "initial_probability": 4,
+      "initial_impact": 3,
+      "residual_probability": 4,
+      "residual_impact": 3,
+      "residual_priority": 12,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "El idioma no está modelado y no se han medido preferencias idiomáticas; no se conoce reducción de este riesgo.",
+      "mitigations": "Limitación explícita y vía propuesta de consulta y reclamación.",
+      "technical_checks": [
+        "evidencia_humana",
+        "gobernanza"
+      ],
+      "evidence": [
+        "docs/PRIVACIDAD_EXPLICABILIDAD.md",
+        "docs/gobernanza/GOBERNANZA_V017.md"
+      ],
+      "owner": "Equipo de modelos",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R10-C01",
+          "criterion": "Definir perfiles voluntarios de idioma, etiquetado contrastado y protocolo consentido; no inferir idioma o identidad de personas.",
+          "required_evidence": "Protocolo aprobado y revisión de cobertura por idioma.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R10-C02",
+          "criterion": "Evaluar pertinencia por perfil idiomático con denominadores y criterios acordados; limitar uso si faltan datos.",
+          "required_evidence": "Informe de evaluación y decisión de alcance.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "initial_probability": 4,
+      "initial_impact": 4,
+      "residual_probability": 4,
+      "residual_impact": 4,
+      "residual_priority": 16,
+      "estimate_status": "PROVISIONAL_SIN_REESTIMACION",
+      "justification": "Métricas reproducibles y explicaciones no equivalen a satisfacción, beneficio económico ni efecto causal; falta validación humana.",
+      "mitigations": "Separación de proxies, análisis multicriterio y trazabilidad contrafactual.",
+      "technical_checks": [
+        "consistencia_ablacion",
+        "comparacion_multicriterio",
+        "traza_cupos",
+        "evidencia_humana"
+      ],
+      "evidence": [
+        "docs/informes/COMPARACION_ETICA_V015.md",
+        "docs/informes/EXPLICABILIDAD_CUPOS_V016.md"
+      ],
+      "owner": "Auditor ético",
+      "approval_role": "Responsable del sistema (propuesto)",
+      "review_role": "Auditor independiente (propuesto)",
+      "decision": "PENDIENTE_REVISION_HUMANA",
+      "closure_criteria": [
+        {
+          "id": "R11-C01",
+          "criterion": "Para afirmar preferencia, aplicar protocolo consentido por candidato y reportar incertidumbre y denominadores; evitar conclusiones de equivalencia sin evidencia.",
+          "required_evidence": "Evaluación humana autorizada, análisis reproducible y revisión independiente.",
+          "status": "PENDIENTE",
+          "verified": false
+        },
+        {
+          "id": "R11-C02",
+          "criterion": "Para afirmar efecto causal social, usar diseño causal adecuado y evidencia de resultados reales; de otro modo mantener afirmaciones descriptivas.",
+          "required_evidence": "Auditoría de afirmaciones del manuscrito y revisión del diseño antes de ampliar conclusiones.",
+          "status": "PENDIENTE",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}
