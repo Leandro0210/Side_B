@@ -84,6 +84,10 @@ Reproducción: `python side_b_policy_comparison.py --check`.
 
 En **Auditoría ética → Explicabilidad individual del efecto de los cupos**, selecciona representación, perfil, A/B o C/D, Top-K y artista (también no elegibles). Se comparan posiciones y puntuación compartida, ocupación previa del tercil, primera pasada y recuperación por relajación. Las trazas son de solo lectura, sin bloqueos locales. Consulta [metodología](docs/informes/EXPLICABILIDAD_CUPOS_V016.md). Reproducción: `python side_b_cap_explanation.py --check`. Para exportar los registros, añade `--out` con un directorio fuera del repositorio.
 
+### Gobernanza y reutilización de datos
+
+En **Auditoría ética → Gobernanza, stakeholders y reutilización de datos**, consulta actores, matriz RACI, procedencia por columna y límites de los controles. El catálogo combina metadatos básicos CC0 y etiquetas suplementarias de MusicBrainz CC BY-NC-SA 3.0, además de conteos agregados de ListenBrainz. No atribuir una licencia CC0 o CC BY 4.0 al dataset completo. Véase [aviso de datos y condiciones](docs/gobernanza/AVISO_REUTILIZACION.md) y [registro verificable](docs/gobernanza/registro_v017.json). El RACI es una propuesta, no evidencia de participación. Reproducción: `python side_b_governance.py --check`.
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -100,6 +104,7 @@ python side_b_weighted_exposure.py --check
 python side_b_distributive_distance.py --check
 python side_b_policy_comparison.py --check
 python side_b_cap_explanation.py --check
+python side_b_governance.py --check
 python generar_figuras_paper.py --check
 ```
 

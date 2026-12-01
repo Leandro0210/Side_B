@@ -24,6 +24,7 @@ from side_b_weighted_exposure import calculate as calculate_weighted_exposure
 from side_b_distributive_distance import calculate as calculate_distributive_distance
 from side_b_policy_comparison import (calculate as calculate_policy_comparison, CRITERIA, winners, GOVERNANCE)
 from side_b_cap_explanation import compare as compare_caps, explain as explain_cap
+from side_b_governance import load as load_governance, validate as validate_governance
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -537,6 +538,28 @@ def _robustness(profile,representation_name):
     })
 
 
+def _governance_view():
+    record=load_governance(ROOT)
+    stats=validate_governance(record,ROOT)
+    actors=pd.DataFrame([{"Actor":r["name"],"Interés":r["interest"],"Riesgo":r["risk"],
+                         "Participación propuesta":r["participation"],"Evidencia":r["evidence"]}
+                         for r in record["stakeholders"]])
+    raci=pd.DataFrame([{"Actividad":r["activity"],"Desarrollador":r["developer"],
+                        "Responsable":r["owner"],"Auditor":r["auditor"],"Afectados":r["affected"],
+                        "Proveedores":r["providers"]} for r in record["raci"]])
+    inventory=pd.DataFrame([{"Fuente":r["source"],"Campos":", ".join(r["fields"]),
+                             "Licencia o alcance":r["license"],"Condiciones":r["conditions"]}
+                             for r in record["field_groups"]])
+    controls=pd.DataFrame([{"Control":r["id"],"Estado":r["state"],"Evidencia y límites":r["evidence"]}
+                            for r in record["controls"]])
+    note=(f"**Revisión documental: {record['reviewed_on']} · {stats['columns']} columnas clasificadas.** "
+          "RACI propuesto, participación externa no verificada. Validación estructural, no dictamen jurídico. "
+          "No hay autorización comercial ni de despliegue público.\n\n"
+          "Fuentes oficiales (los términos completos de ListenBrainz no fueron accesibles):\n"+
+          "\n".join(f"- [{r['id']}]({r['url']}) — {r['status'].replace('_',' ')}" for r in record["sources"]))
+    return note,actors,raci,inventory,controls
+
+
 def create_app():
     with gr.Blocks(title="SIDE B · Descubre lo que el algoritmo oculta") as app:
         gr.HTML("""<section id='side-hero'>
@@ -683,6 +706,15 @@ def create_app():
                     for control in cap_inputs:
                         control.change(_cap_reset,cap_inputs,[cap_artist,cap_note,cap_table])
                     cap_artist.change(_cap_view,[*cap_inputs,cap_artist],[cap_note,cap_table])
+                with gr.Accordion("Gobernanza, stakeholders y reutilización de datos",open=False):
+                    gov_note,gov_actors,gov_raci,gov_data,gov_controls=_governance_view()
+                    gr.Markdown(gov_note)
+                    gr.Dataframe(value=gov_actors,interactive=False,label="Actores, intereses y riesgos")
+                    gr.Markdown("**RACI propuesto:** R ejecuta; A aprueba; C es consultado; I es informado. "
+                                "Los roles no acreditan nombramientos ni revisión independiente.")
+                    gr.Dataframe(value=gov_raci,interactive=False,label="Matriz de responsabilidades")
+                    gr.Dataframe(value=gov_data,interactive=False,label="Procedencia y condiciones de reutilización")
+                    gr.Dataframe(value=gov_controls,interactive=False,label="Controles y límites pendientes")
                 with gr.Accordion("Calidad del catálogo · canciones ilustrativas",open=False):
                     overview=ENGINE.illustration_audit
                     no_song=int((overview["display_quality"]=="sin_ejemplo").sum())

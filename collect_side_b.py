@@ -135,6 +135,8 @@ class APIClient:
         })
         self.mb_delay = mb_delay  # Por debajo de 1 solicitud/segundo de MusicBrainz.
         self.last_mb_request = 0.0
+        self.last_lb_request = None
+        self.lb_resume_at = 0.0
         self.failed_popularity_ids: dict[str, set[str]] = {"artist": set(), "recording": set()}
         self.errors: list[dict] = []
         # Al repetir el mismo comando con el mismo --out, no solicitamos otra vez
@@ -173,8 +175,26 @@ class APIClient:
                 if remaining > 0:
                     time.sleep(remaining)
                 self.last_mb_request = time.monotonic()
+            elif url.startswith(LB_BASE + "/"):
+                now = time.monotonic()
+                earliest = self.lb_resume_at
+                if self.last_lb_request is not None:
+                    earliest = max(earliest, self.last_lb_request + 1.5)
+                if earliest > now:
+                    time.sleep(earliest - now)
+                self.last_lb_request = time.monotonic()
             try:
                 response = self.session.request(method, url, timeout=30, **kwargs)
+                if url.startswith(LB_BASE + "/"):
+                    headers = getattr(response, "headers", {})
+                    try:
+                        if int(headers.get("X-RateLimit-Remaining", "-1")) == 0:
+                            reset = headers.get("X-RateLimit-Reset-In")
+                            wait = float(reset) if reset is not None else float(headers["X-RateLimit-Reset"]) - time.time()
+                            if math.isfinite(wait) and wait >= 0:
+                                self.lb_resume_at = max(self.lb_resume_at, time.monotonic() + wait + 0.1)
+                    except (KeyError, TypeError, ValueError):
+                        pass  # Sin encabezados válidos: se mantiene la espera mínima y reintentos.
                 if response.status_code in (429, 500, 502, 503, 504):
                     raw_wait = response.headers.get("Retry-After", "")
                     try:

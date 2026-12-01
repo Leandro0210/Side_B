@@ -23,4 +23,5 @@ jobs:
       - run: python side_b_distributive_distance.py --check
       - run: python side_b_policy_comparison.py --check
       - run: python side_b_cap_explanation.py --check
+      - run: python side_b_governance.py --check
       - run: python generar_figuras_paper.py --check

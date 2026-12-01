@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "scope": "Prototipo académico local; no autorización de despliegue público ni uso comercial",
+  "collection_date": "2026-11-05",
+  "participation_verified": false,
+  "commercial_authorized": false,
+  "public_deployment_authorized": false,
+  "legal_clearance": false,
+  "stakeholders": [
+    {
+      "id": "oyentes",
+      "name": "Oyentes",
+      "interest": "Pertinencia, privacidad y elección informada",
+      "risk": "Recomendaciones irrelevantes, perfilado o exposición de hábitos",
+      "participation": "Consulta consentida por perfil, explicación y canal de reclamación",
+      "evidence": "No verificada"
+    },
+    {
+      "id": "artistas_bajo",
+      "name": "Artistas del tercil bajo",
+      "interest": "Oportunidades de visibilidad sin estigmatización",
+      "risk": "Invisibilidad, etiquetas incorrectas y falsa equivalencia con emergentes",
+      "participation": "Consulta sobre representación, corrección de metadatos y reclamación",
+      "evidence": "No verificada"
+    },
+    {
+      "id": "artistas_medio",
+      "name": "Artistas del tercil medio",
+      "interest": "Visibilidad proporcional y pertinencia",
+      "risk": "Desplazamiento por cupos y etiquetas incompletas",
+      "participation": "Consulta sobre objetivos y revisión de exposición por artista",
+      "evidence": "No verificada"
+    },
+    {
+      "id": "artistas_alto",
+      "name": "Artistas del tercil alto",
+      "interest": "No sufrir penalizaciones injustificadas",
+      "risk": "Pérdida de exposición hipotética por cupos",
+      "participation": "Consulta sobre objetivos, explicación de restricciones y reclamación",
+      "evidence": "No verificada"
+    },
+    {
+      "id": "proveedores",
+      "name": "MusicBrainz / ListenBrainz y comunidades",
+      "interest": "Atribución, licencias, carga razonable y privacidad",
+      "risk": "Uso comercial no autorizado, abuso de API, inferencias indebidas",
+      "participation": "Cumplir condiciones y consultar al proveedor ante dudas; sin afiliación implícita",
+      "evidence": "No verificada"
+    },
+    {
+      "id": "desarrollador",
+      "name": "Desarrollador / autor",
+      "interest": "Reproducibilidad e integridad",
+      "risk": "Errores, conflicto entre evaluación y desarrollo",
+      "participation": "Mantener evidencias, documentar cambios y ejecutar pruebas",
+      "evidence": "Autor del proyecto; independencia no acreditada"
+    },
+    {
+      "id": "responsable",
+      "name": "Responsable del sistema (rol propuesto)",
+      "interest": "Rendición de cuentas y decisión legítima",
+      "risk": "Autorizar usos sin evidencia o revisión",
+      "participation": "Aprobar criterios, usos y gestión de riesgos por escrito",
+      "evidence": "Asignación independiente no acreditada"
+    },
+    {
+      "id": "auditor",
+      "name": "Auditor ético (rol propuesto)",
+      "interest": "Revisión independiente y acceso a evidencia",
+      "risk": "Conflicto de interés o falsa certificación",
+      "participation": "Revisar riesgos, métricas y reclamaciones; abstenerse ante conflicto",
+      "evidence": "Independencia no acreditada"
+    },
+    {
+      "id": "docente",
+      "name": "Docente / responsable académico",
+      "interest": "Evaluación del alcance académico",
+      "risk": "Confundir aprobación académica con autorización legal",
+      "participation": "Revisar evidencia y orientar investigación futura",
+      "evidence": "Retroalimentación académica recibida; no autorización de terceros"
+    }
+  ],
+  "raci": [
+    {
+      "activity": "Recolección y actualización de datos",
+      "developer": "R",
+      "owner": "A",
+      "auditor": "C",
+      "affected": "C",
+      "providers": "C"
+    },
+    {
+      "activity": "Verificación de licencias y atribución",
+      "developer": "R",
+      "owner": "A",
+      "auditor": "C",
+      "affected": "I",
+      "providers": "C"
+    },
+    {
+      "activity": "Selección de objetivos éticos",
+      "developer": "C",
+      "owner": "A",
+      "auditor": "R",
+      "affected": "C",
+      "providers": "I"
+    },
+    {
+      "activity": "Evaluación de sesgos y reproducibilidad",
+      "developer": "R",
+      "owner": "A",
+      "auditor": "C",
+      "affected": "C",
+      "providers": "I"
+    },
+    {
+      "activity": "Revisión de riesgos residuales",
+      "developer": "C",
+      "owner": "A",
+      "auditor": "R",
+      "affected": "C",
+      "providers": "I"
+    },
+    {
+      "activity": "Autorización de publicación o reutilización",
+      "developer": "R",
+      "owner": "A",
+      "auditor": "C",
+      "affected": "I",
+      "providers": "C"
+    },
+    {
+      "activity": "Atención de reclamaciones y escalamiento",
+      "developer": "R",
+      "owner": "A",
+      "auditor": "C",
+      "affected": "C",
+      "providers": "I"
+    }
+  ],
+  "field_groups": [
+    {
+      "id": "mb_core",
+      "source": "MusicBrainz",
+      "fields": [
+        "recording_mbid",
+        "track_name",
+        "duration_ms",
+        "recording_disambiguation",
+        "artist_mbid",
+        "artist_name",
+        "artist_country",
+        "artist_type"
+      ],
+      "license": "CC0 1.0 (datos básicos)",
+      "conditions": "Atribución de procedencia por trazabilidad; comprobar privacidad de personas identificables y no inferir licencia de audio.",
+      "refs": [
+        "MB_LICENSE",
+        "MB_DATABASE"
+      ]
+    },
+    {
+      "id": "mb_genres",
+      "source": "MusicBrainz",
+      "fields": [
+        "recording_genres",
+        "artist_genres"
+      ],
+      "license": "CC BY-NC-SA 3.0 (datos suplementarios)",
+      "conditions": "Atribuir MusicBrainz y sus colaboradores, indicar extracción/adaptación, uso no comercial y misma licencia aplicable a adaptaciones; permiso adicional para uso comercial.",
+      "refs": [
+        "MB_LICENSE",
+        "MB_DATABASE"
+      ]
+    },
+    {
+      "id": "lb_counts",
+      "source": "ListenBrainz",
+      "fields": [
+        "recording_listens",
+        "recording_listeners",
+        "artist_listens",
+        "artist_listeners"
+      ],
+      "license": "CC0 para datos de escucha publicados; conteos API: alcance específico no confirmado",
+      "conditions": "Conservar fuente y fecha; no inferir identidad ni cruzar para reidentificar; no asumir licencia independiente del agregado; consultar al proveedor antes de reutilización comercial.",
+      "refs": [
+        "LB_ABOUT",
+        "LB_POPULARITY",
+        "LB_TERMS"
+      ]
+    },
+    {
+      "id": "derived_genre",
+      "source": "SIDE B / MusicBrainz",
+      "fields": [
+        "effective_genres",
+        "genre_source"
+      ],
+      "license": "Derivado de datos suplementarios; conservar CC BY-NC-SA 3.0 cuando corresponda",
+      "conditions": "Indicar transformación y fuente; no presentar respaldo de artista como género verificado de grabación.",
+      "refs": [
+        "MB_LICENSE",
+        "MB_DATABASE"
+      ]
+    },
+    {
+      "id": "sampling",
+      "source": "SIDE B / búsqueda MusicBrainz",
+      "fields": [
+        "recording_browse_offset",
+        "sampling_genre",
+        "artist_search_rank",
+        "artist_search_offset"
+      ],
+      "license": "Proveniencia de extracción; no amplía derechos sobre datos de origen",
+      "conditions": "Mantener método y procedencia; tratar resultados de índices de búsqueda conservadoramente como suplementarios cuando corresponda.",
+      "refs": [
+        "MB_DATABASE",
+        "MB_API"
+      ]
+    },
+    {
+      "id": "derived_status",
+      "source": "SIDE B",
+      "fields": [
+        "quality_flags",
+        "recording_popularity_status",
+        "artist_popularity_status",
+        "artist_popularity_group",
+        "extracted_at",
+        "musicbrainz_url",
+        "data_sources"
+      ],
+      "license": "Campos derivados o de trazabilidad; no relicencian los datos fuente",
+      "conditions": "Conservar faltantes, fecha y metodología; terciles relativos a la muestra; no atribuir talento ni popularidad global.",
+      "refs": [
+        "MB_LICENSE",
+        "LB_POPULARITY"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "MB_LICENSE",
+      "url": "https://musicbrainz.org/doc/About/Data_License",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "MB_DATABASE",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_Database",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "MB_API",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_API",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "MB_RATE",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "LB_ABOUT",
+      "url": "https://listenbrainz.org/about/",
+      "reviewed_on": "2026-12-01",
+      "status": "declaracion_oficial_indexada"
+    },
+    {
+      "id": "LB_POPULARITY",
+      "url": "https://listenbrainz.readthedocs.io/en/latest/users/api/popularity.html",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "LB_API",
+      "url": "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    },
+    {
+      "id": "LB_TERMS",
+      "url": "https://listenbrainz.org/terms-of-service/",
+      "reviewed_on": "2026-12-01",
+      "status": "acceso_parcial_javascript"
+    },
+    {
+      "id": "MB_PRIVACY",
+      "url": "https://metabrainz.org/gdpr",
+      "reviewed_on": "2026-12-01",
+      "status": "documentacion_oficial_consultada"
+    }
+  ],
+  "controls": [
+    {
+      "id": "MB_API",
+      "state": "control_existente",
+      "evidence": "User-Agent con contacto; intervalo predeterminado 1,5 s; caché; reintentos. No existen tiempos históricos completos para certificar la extracción."
+    },
+    {
+      "id": "LB_API",
+      "state": "control_prospectivo",
+      "evidence": "Intervalo mínimo entre solicitudes y respeto de encabezados de cuota y reinicio; sin nueva extracción; no acredita cumplimiento histórico."
+    },
+    {
+      "id": "HUMAN",
+      "state": "no_autorizado",
+      "evidence": "Evidencia humana retirada; no publicar relatos ni muestras individuales. Custodia privada y decisión de retención con responsable académico."
+    },
+    {
+      "id": "REUSE",
+      "state": "revision_pendiente",
+      "evidence": "Condiciones de ListenBrainz accesibles parcialmente; no hay autorización comercial ni dictamen jurídico. Revisar usos y licencias antes de nueva difusión."
+    },
+    {
+      "id": "HISTORY",
+      "state": "revision_pendiente",
+      "evidence": "La retirada de archivos no elimina copias o historial Git; no declarar eliminación histórica."
+    }
+  ]
+}
