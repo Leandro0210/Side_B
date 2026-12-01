@@ -1,0 +1,145 @@
+representation,profile,policy,group,positions,total_positions,count_share,weight_sum,total_weight,exposure_share
+original_con_muestreo,electronic,A_pop25_sin_tope,low_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,electronic,A_pop25_sin_tope,medium_observed,3,10,0.300000000,1.288166936,4.543559338,0.283514936
+original_con_muestreo,electronic,A_pop25_sin_tope,high_observed,7,10,0.700000000,3.255392402,4.543559338,0.716485064
+original_con_muestreo,electronic,B_pop25_con_tope,low_observed,2,10,0.200000000,0.616494872,4.543559338,0.135685445
+original_con_muestreo,electronic,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.609535100,4.543559338,0.354245423
+original_con_muestreo,electronic,B_pop25_con_tope,high_observed,4,10,0.400000000,2.317529365,4.543559338,0.510069131
+original_con_muestreo,electronic,C_pop05_sin_tope,low_observed,3,10,0.300000000,1.817529365,4.543559338,0.400023248
+original_con_muestreo,electronic,C_pop05_sin_tope,medium_observed,4,10,0.400000000,1.603631813,4.543559338,0.352946158
+original_con_muestreo,electronic,C_pop05_sin_tope,high_observed,3,10,0.300000000,1.122398160,4.543559338,0.247030593
+original_con_muestreo,electronic,D_pop05_con_tope,low_observed,3,10,0.300000000,1.817529365,4.543559338,0.400023248
+original_con_muestreo,electronic,D_pop05_con_tope,medium_observed,4,10,0.400000000,1.603631813,4.543559338,0.352946158
+original_con_muestreo,electronic,D_pop05_con_tope,high_observed,3,10,0.300000000,1.122398160,4.543559338,0.247030593
+original_con_muestreo,hip hop,A_pop25_sin_tope,low_observed,4,10,0.400000000,2.419994580,4.543559338,0.532620882
+original_con_muestreo,hip hop,A_pop25_sin_tope,medium_observed,2,10,0.200000000,0.616494872,4.543559338,0.135685445
+original_con_muestreo,hip hop,A_pop25_sin_tope,high_observed,4,10,0.400000000,1.507069886,4.543559338,0.331693673
+original_con_muestreo,hip hop,B_pop25_con_tope,low_observed,4,10,0.400000000,2.419994580,4.543559338,0.532620882
+original_con_muestreo,hip hop,B_pop25_con_tope,medium_observed,2,10,0.200000000,0.616494872,4.543559338,0.135685445
+original_con_muestreo,hip hop,B_pop25_con_tope,high_observed,4,10,0.400000000,1.507069886,4.543559338,0.331693673
+original_con_muestreo,hip hop,C_pop05_sin_tope,low_observed,6,10,0.600000000,3.166580771,4.543559338,0.696938355
+original_con_muestreo,hip hop,C_pop05_sin_tope,medium_observed,3,10,0.300000000,0.946302009,4.543559338,0.208273281
+original_con_muestreo,hip hop,C_pop05_sin_tope,high_observed,1,10,0.100000000,0.430676558,4.543559338,0.094788364
+original_con_muestreo,hip hop,D_pop05_con_tope,low_observed,4,10,0.400000000,2.517782561,4.543559338,0.554143211
+original_con_muestreo,hip hop,D_pop05_con_tope,medium_observed,3,10,0.300000000,1.005005397,4.543559338,0.221193413
+original_con_muestreo,hip hop,D_pop05_con_tope,high_observed,3,10,0.300000000,1.020771380,4.543559338,0.224663376
+original_con_muestreo,indie rock,A_pop25_sin_tope,low_observed,1,10,0.100000000,0.301029996,4.543559338,0.066254223
+original_con_muestreo,indie rock,A_pop25_sin_tope,medium_observed,1,10,0.100000000,0.289064826,4.543559338,0.063620788
+original_con_muestreo,indie rock,A_pop25_sin_tope,high_observed,8,10,0.800000000,3.953464516,4.543559338,0.870124988
+original_con_muestreo,indie rock,B_pop25_con_tope,low_observed,1,10,0.100000000,0.386852807,4.543559338,0.085143118
+original_con_muestreo,indie rock,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.306035393,4.543559338,0.287447636
+original_con_muestreo,indie rock,B_pop25_con_tope,high_observed,5,10,0.500000000,2.850671138,4.543559338,0.627409246
+original_con_muestreo,indie rock,C_pop05_sin_tope,low_observed,1,10,0.100000000,1.000000000,4.543559338,0.220091766
+original_con_muestreo,indie rock,C_pop05_sin_tope,medium_observed,3,10,0.300000000,0.991382510,4.543559338,0.218195128
+original_con_muestreo,indie rock,C_pop05_sin_tope,high_observed,6,10,0.600000000,2.552176828,4.543559338,0.561713106
+original_con_muestreo,indie rock,D_pop05_con_tope,low_observed,1,10,0.100000000,1.000000000,4.543559338,0.220091766
+original_con_muestreo,indie rock,D_pop05_con_tope,medium_observed,4,10,0.400000000,1.336681013,4.543559338,0.294192485
+original_con_muestreo,indie rock,D_pop05_con_tope,high_observed,5,10,0.500000000,2.206878325,4.543559338,0.485715749
+original_con_muestreo,latin,A_pop25_sin_tope,low_observed,9,10,0.900000000,4.242529342,4.543559338,0.933745777
+original_con_muestreo,latin,A_pop25_sin_tope,medium_observed,1,10,0.100000000,0.301029996,4.543559338,0.066254223
+original_con_muestreo,latin,A_pop25_sin_tope,high_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,latin,B_pop25_con_tope,low_observed,8,10,0.800000000,3.800499344,4.543559338,0.836458613
+original_con_muestreo,latin,B_pop25_con_tope,medium_observed,2,10,0.200000000,0.743059994,4.543559338,0.163541387
+original_con_muestreo,latin,B_pop25_con_tope,high_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,latin,C_pop05_sin_tope,low_observed,9,10,0.900000000,4.254494512,4.543559338,0.936379212
+original_con_muestreo,latin,C_pop05_sin_tope,medium_observed,1,10,0.100000000,0.289064826,4.543559338,0.063620788
+original_con_muestreo,latin,C_pop05_sin_tope,high_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,latin,D_pop05_con_tope,low_observed,8,10,0.800000000,3.800499344,4.543559338,0.836458613
+original_con_muestreo,latin,D_pop05_con_tope,medium_observed,2,10,0.200000000,0.743059994,4.543559338,0.163541387
+original_con_muestreo,latin,D_pop05_con_tope,high_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,pop,A_pop25_sin_tope,low_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,pop,A_pop25_sin_tope,medium_observed,1,10,0.100000000,0.386852807,4.543559338,0.085143118
+original_con_muestreo,pop,A_pop25_sin_tope,high_observed,9,10,0.900000000,4.156706531,4.543559338,0.914856882
+original_con_muestreo,pop,B_pop25_con_tope,low_observed,2,10,0.200000000,0.689540520,4.543559338,0.151762191
+original_con_muestreo,pop,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.292412506,4.543559338,0.284449351
+original_con_muestreo,pop,B_pop25_con_tope,high_observed,4,10,0.400000000,2.561606312,4.543559338,0.563788458
+original_con_muestreo,pop,C_pop05_sin_tope,low_observed,4,10,0.400000000,2.431959749,4.543559338,0.535254317
+original_con_muestreo,pop,C_pop05_sin_tope,medium_observed,3,10,0.300000000,1.035206261,4.543559338,0.227840375
+original_con_muestreo,pop,C_pop05_sin_tope,high_observed,3,10,0.300000000,1.076393328,4.543559338,0.236905309
+original_con_muestreo,pop,D_pop05_con_tope,low_observed,4,10,0.400000000,2.431959749,4.543559338,0.535254317
+original_con_muestreo,pop,D_pop05_con_tope,medium_observed,3,10,0.300000000,1.035206261,4.543559338,0.227840375
+original_con_muestreo,pop,D_pop05_con_tope,high_observed,3,10,0.300000000,1.076393328,4.543559338,0.236905309
+original_con_muestreo,rock,A_pop25_sin_tope,low_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+original_con_muestreo,rock,A_pop25_sin_tope,medium_observed,2,10,0.200000000,0.786883745,4.543559338,0.173186633
+original_con_muestreo,rock,A_pop25_sin_tope,high_observed,8,10,0.800000000,3.756675593,4.543559338,0.826813367
+original_con_muestreo,rock,B_pop25_con_tope,low_observed,2,10,0.200000000,0.590094822,4.543559338,0.129875012
+original_con_muestreo,rock,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.435681955,4.543559338,0.315981777
+original_con_muestreo,rock,B_pop25_con_tope,high_observed,4,10,0.400000000,2.517782561,4.543559338,0.554143211
+original_con_muestreo,rock,C_pop05_sin_tope,low_observed,1,10,0.100000000,0.333333333,4.543559338,0.073363922
+original_con_muestreo,rock,C_pop05_sin_tope,medium_observed,4,10,0.400000000,2.247424626,4.543559338,0.494639656
+original_con_muestreo,rock,C_pop05_sin_tope,high_observed,5,10,0.500000000,1.962801379,4.543559338,0.431996422
+original_con_muestreo,rock,D_pop05_con_tope,low_observed,2,10,0.200000000,0.622398160,4.543559338,0.136984710
+original_con_muestreo,rock,D_pop05_con_tope,medium_observed,4,10,0.400000000,2.247424626,4.543559338,0.494639656
+original_con_muestreo,rock,D_pop05_con_tope,high_observed,4,10,0.400000000,1.673736552,4.543559338,0.368375634
+solo_etiquetas_artista,electronic,A_pop25_sin_tope,low_observed,2,10,0.200000000,0.590094822,4.543559338,0.129875012
+solo_etiquetas_artista,electronic,A_pop25_sin_tope,medium_observed,2,10,0.200000000,0.764009891,4.543559338,0.168152286
+solo_etiquetas_artista,electronic,A_pop25_sin_tope,high_observed,6,10,0.600000000,3.189454625,4.543559338,0.701972702
+solo_etiquetas_artista,electronic,B_pop25_con_tope,low_observed,3,10,0.300000000,0.937863036,4.543559338,0.206415932
+solo_etiquetas_artista,electronic,B_pop25_con_tope,medium_observed,3,10,0.300000000,1.087913741,4.543559338,0.239440857
+solo_etiquetas_artista,electronic,B_pop25_con_tope,high_observed,4,10,0.400000000,2.517782561,4.543559338,0.554143211
+solo_etiquetas_artista,electronic,C_pop05_sin_tope,low_observed,3,10,0.300000000,2.130929754,4.543559338,0.469000093
+solo_etiquetas_artista,electronic,C_pop05_sin_tope,medium_observed,4,10,0.400000000,1.421247074,4.543559338,0.312804779
+solo_etiquetas_artista,electronic,C_pop05_sin_tope,high_observed,3,10,0.300000000,0.991382510,4.543559338,0.218195128
+solo_etiquetas_artista,electronic,D_pop05_con_tope,low_observed,3,10,0.300000000,2.130929754,4.543559338,0.469000093
+solo_etiquetas_artista,electronic,D_pop05_con_tope,medium_observed,4,10,0.400000000,1.421247074,4.543559338,0.312804779
+solo_etiquetas_artista,electronic,D_pop05_con_tope,high_observed,3,10,0.300000000,0.991382510,4.543559338,0.218195128
+solo_etiquetas_artista,hip hop,A_pop25_sin_tope,low_observed,4,10,0.400000000,2.419994580,4.543559338,0.532620882
+solo_etiquetas_artista,hip hop,A_pop25_sin_tope,medium_observed,2,10,0.200000000,0.616494872,4.543559338,0.135685445
+solo_etiquetas_artista,hip hop,A_pop25_sin_tope,high_observed,4,10,0.400000000,1.507069886,4.543559338,0.331693673
+solo_etiquetas_artista,hip hop,B_pop25_con_tope,low_observed,4,10,0.400000000,2.419994580,4.543559338,0.532620882
+solo_etiquetas_artista,hip hop,B_pop25_con_tope,medium_observed,2,10,0.200000000,0.616494872,4.543559338,0.135685445
+solo_etiquetas_artista,hip hop,B_pop25_con_tope,high_observed,4,10,0.400000000,1.507069886,4.543559338,0.331693673
+solo_etiquetas_artista,hip hop,C_pop05_sin_tope,low_observed,6,10,0.600000000,3.166580771,4.543559338,0.696938355
+solo_etiquetas_artista,hip hop,C_pop05_sin_tope,medium_observed,3,10,0.300000000,0.946302009,4.543559338,0.208273281
+solo_etiquetas_artista,hip hop,C_pop05_sin_tope,high_observed,1,10,0.100000000,0.430676558,4.543559338,0.094788364
+solo_etiquetas_artista,hip hop,D_pop05_con_tope,low_observed,4,10,0.400000000,2.517782561,4.543559338,0.554143211
+solo_etiquetas_artista,hip hop,D_pop05_con_tope,medium_observed,3,10,0.300000000,1.005005397,4.543559338,0.221193413
+solo_etiquetas_artista,hip hop,D_pop05_con_tope,high_observed,3,10,0.300000000,1.020771380,4.543559338,0.224663376
+solo_etiquetas_artista,indie rock,A_pop25_sin_tope,low_observed,1,10,0.100000000,0.301029996,4.543559338,0.066254223
+solo_etiquetas_artista,indie rock,A_pop25_sin_tope,medium_observed,1,10,0.100000000,0.289064826,4.543559338,0.063620788
+solo_etiquetas_artista,indie rock,A_pop25_sin_tope,high_observed,8,10,0.800000000,3.953464516,4.543559338,0.870124988
+solo_etiquetas_artista,indie rock,B_pop25_con_tope,low_observed,1,10,0.100000000,0.386852807,4.543559338,0.085143118
+solo_etiquetas_artista,indie rock,B_pop25_con_tope,medium_observed,3,10,0.300000000,1.005005397,4.543559338,0.221193413
+solo_etiquetas_artista,indie rock,B_pop25_con_tope,high_observed,6,10,0.600000000,3.151701134,4.543559338,0.693663469
+solo_etiquetas_artista,indie rock,C_pop05_sin_tope,low_observed,1,10,0.100000000,1.000000000,4.543559338,0.220091766
+solo_etiquetas_artista,indie rock,C_pop05_sin_tope,medium_observed,3,10,0.300000000,0.991382510,4.543559338,0.218195128
+solo_etiquetas_artista,indie rock,C_pop05_sin_tope,high_observed,6,10,0.600000000,2.552176828,4.543559338,0.561713106
+solo_etiquetas_artista,indie rock,D_pop05_con_tope,low_observed,1,10,0.100000000,1.000000000,4.543559338,0.220091766
+solo_etiquetas_artista,indie rock,D_pop05_con_tope,medium_observed,3,10,0.300000000,1.035651017,4.543559338,0.227938262
+solo_etiquetas_artista,indie rock,D_pop05_con_tope,high_observed,6,10,0.600000000,2.507908321,4.543559338,0.551969972
+solo_etiquetas_artista,latin,A_pop25_sin_tope,low_observed,7,9,0.777777778,3.605696302,4.254494512,0.847502868
+solo_etiquetas_artista,latin,A_pop25_sin_tope,medium_observed,2,9,0.222222222,0.648798210,4.254494512,0.152497132
+solo_etiquetas_artista,latin,A_pop25_sin_tope,high_observed,0,9,0.000000000,0.000000000,4.254494512,0.000000000
+solo_etiquetas_artista,latin,B_pop25_con_tope,low_observed,7,9,0.777777778,3.511434517,4.254494512,0.825347055
+solo_etiquetas_artista,latin,B_pop25_con_tope,medium_observed,2,9,0.222222222,0.743059994,4.254494512,0.174652945
+solo_etiquetas_artista,latin,B_pop25_con_tope,high_observed,0,9,0.000000000,0.000000000,4.254494512,0.000000000
+solo_etiquetas_artista,latin,C_pop05_sin_tope,low_observed,7,9,0.777777778,3.620131183,4.254494512,0.850895723
+solo_etiquetas_artista,latin,C_pop05_sin_tope,medium_observed,2,9,0.222222222,0.634363329,4.254494512,0.149104277
+solo_etiquetas_artista,latin,C_pop05_sin_tope,high_observed,0,9,0.000000000,0.000000000,4.254494512,0.000000000
+solo_etiquetas_artista,latin,D_pop05_con_tope,low_observed,7,9,0.777777778,3.511434517,4.254494512,0.825347055
+solo_etiquetas_artista,latin,D_pop05_con_tope,medium_observed,2,9,0.222222222,0.743059994,4.254494512,0.174652945
+solo_etiquetas_artista,latin,D_pop05_con_tope,high_observed,0,9,0.000000000,0.000000000,4.254494512,0.000000000
+solo_etiquetas_artista,pop,A_pop25_sin_tope,low_observed,1,10,0.100000000,0.315464877,4.543559338,0.069431222
+solo_etiquetas_artista,pop,A_pop25_sin_tope,medium_observed,1,10,0.100000000,0.386852807,4.543559338,0.085143118
+solo_etiquetas_artista,pop,A_pop25_sin_tope,high_observed,8,10,0.800000000,3.841241654,4.543559338,0.845425660
+solo_etiquetas_artista,pop,B_pop25_con_tope,low_observed,2,10,0.200000000,0.689540520,4.543559338,0.151762191
+solo_etiquetas_artista,pop,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.292412506,4.543559338,0.284449351
+solo_etiquetas_artista,pop,B_pop25_con_tope,high_observed,4,10,0.400000000,2.561606312,4.543559338,0.563788458
+solo_etiquetas_artista,pop,C_pop05_sin_tope,low_observed,4,10,0.400000000,2.446394630,4.543559338,0.538431315
+solo_etiquetas_artista,pop,C_pop05_sin_tope,medium_observed,3,10,0.300000000,1.020771380,4.543559338,0.224663376
+solo_etiquetas_artista,pop,C_pop05_sin_tope,high_observed,3,10,0.300000000,1.076393328,4.543559338,0.236905309
+solo_etiquetas_artista,pop,D_pop05_con_tope,low_observed,4,10,0.400000000,2.446394630,4.543559338,0.538431315
+solo_etiquetas_artista,pop,D_pop05_con_tope,medium_observed,3,10,0.300000000,1.020771380,4.543559338,0.224663376
+solo_etiquetas_artista,pop,D_pop05_con_tope,high_observed,3,10,0.300000000,1.076393328,4.543559338,0.236905309
+solo_etiquetas_artista,rock,A_pop25_sin_tope,low_observed,0,10,0.000000000,0.000000000,4.543559338,0.000000000
+solo_etiquetas_artista,rock,A_pop25_sin_tope,medium_observed,2,10,0.200000000,0.786883745,4.543559338,0.173186633
+solo_etiquetas_artista,rock,A_pop25_sin_tope,high_observed,8,10,0.800000000,3.756675593,4.543559338,0.826813367
+solo_etiquetas_artista,rock,B_pop25_con_tope,low_observed,2,10,0.200000000,0.590094822,4.543559338,0.129875012
+solo_etiquetas_artista,rock,B_pop25_con_tope,medium_observed,4,10,0.400000000,1.435681955,4.543559338,0.315981777
+solo_etiquetas_artista,rock,B_pop25_con_tope,high_observed,4,10,0.400000000,2.517782561,4.543559338,0.554143211
+solo_etiquetas_artista,rock,C_pop05_sin_tope,low_observed,1,10,0.100000000,0.333333333,4.543559338,0.073363922
+solo_etiquetas_artista,rock,C_pop05_sin_tope,medium_observed,4,10,0.400000000,2.247424626,4.543559338,0.494639656
+solo_etiquetas_artista,rock,C_pop05_sin_tope,high_observed,5,10,0.500000000,1.962801379,4.543559338,0.431996422
+solo_etiquetas_artista,rock,D_pop05_con_tope,low_observed,2,10,0.200000000,0.622398160,4.543559338,0.136984710
+solo_etiquetas_artista,rock,D_pop05_con_tope,medium_observed,4,10,0.400000000,2.247424626,4.543559338,0.494639656
+solo_etiquetas_artista,rock,D_pop05_con_tope,high_observed,4,10,0.400000000,1.673736552,4.543559338,0.368375634

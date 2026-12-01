@@ -20,6 +20,7 @@ from side_b_dashboard_core import (
 )
 from validar_integral_side_b import run_audit, markdown_report
 from side_b_risk_register import load_risks, evaluate_risks, risk_markdown
+from side_b_weighted_exposure import calculate as calculate_weighted_exposure
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = SideBEngine(ROOT)
@@ -129,6 +130,45 @@ def _overall_data(representation_name: str) -> pd.DataFrame:
     if not (data[[f"positions_{g}" for g in GROUPS]].sum(axis=1) == data.total_positions).all():
         raise ValueError("Conteos históricos incoherentes")
     return data.sort_values("policy").reset_index(drop=True)
+
+
+def _weighted_view(representation_name: str, profile: str = "Todos los perfiles"):
+    by_profile, overall = calculate_weighted_exposure(ROOT)
+    key = REPRESENTATION_CSV[REPRESENTATIONS[representation_name]]
+    rows = overall if profile == "Todos los perfiles" else by_profile
+    data = pd.DataFrame([r for r in rows if r["representation"] == key
+                         and (profile == "Todos los perfiles" or r["profile"] == profile)])
+    if data.empty:
+        raise ValueError("Perfil histórico no reconocido")
+    fig, ax = plt.subplots(figsize=(8, 3.8), layout="constrained")
+    x = np.arange(4)
+    high = data.loc[data.group == "high_observed"].sort_values("policy")
+    ax.bar(x-.19, high.count_share*100, .35, color="#aebbc3", label="Proporción de puestos")
+    ax.bar(x+.19, high.exposure_share*100, .35, color=GROUP_COLORS["high_observed"],
+           label="Exposición ponderada")
+    ax.set_xticks(x, [p[0] for p in high.policy])
+    ax.set_ylabel("Porcentaje del tercil alto")
+    ax.set_ylim(0, 100)
+    ax.set_title("Tercil alto · " + profile + "\n" + _representation_label(representation_name), fontsize=11)
+    ax.legend(frameon=False, fontsize=9)
+    ax.spines[["top","right"]].set_visible(False)
+    table = pd.DataFrame({
+        "Representación": _representation_label(representation_name),
+        "Perfil": profile,
+        "Política": data.policy.str[0],
+        "Tercil": data.group.map(GROUP_LABELS),
+        "Puestos": data.positions,
+        "Total puestos": data.total_positions,
+        "% puestos": (100*data.count_share).round(2),
+        "Peso acumulado": data.weight_sum.round(6),
+        "% exposición ponderada": (100*data.exposure_share).round(2),
+    })
+    note = ("**" + _representation_label(representation_name) + " · " + profile +
+            " · Top-10 histórico.** Los pesos se reinician por consulta. "
+            "La proporción ponderada divide la suma de pesos del tercil por la suma total. "
+            "Se muestran los tres terciles y las cuatro políticas, sin decisiones de supervisión. "
+            "La atención es supuesta; no representa clics ni escuchas reales.")
+    return fig, table, note
 
 
 def _audit_cards(representation_name: str) -> str:
@@ -430,6 +470,21 @@ def create_app():
                 gr.Markdown("**Qué significa:** al reducir el peso de popularidad cambió la exposición en esta muestra. "
                             "**Qué NO significa:** que el modelo C sea definitivamente justo o que los oyentes lo prefieran. "
                             "Los perfiles son categorías musicales, no personas reales.")
+                with gr.Accordion("Exposición ponderada por posición",open=True):
+                    gr.Markdown("### ¿Importa el puesto en el ranking?\n"
+                                "El descuento es 1/log₂(r + 1): el primer puesto pesa 1 y el décimo ≈ 0,289. "
+                                "La representación se selecciona arriba; los cálculos se realizan sobre rankings históricos.")
+                    weighted_profile = gr.Dropdown(["Todos los perfiles", *ENGINE.profiles],
+                                                   value="Todos los perfiles", label="Perfil de exposición ponderada")
+                    initial_weighted = _weighted_view(REPRESENTATION)
+                    weighted_plot = gr.Plot(value=initial_weighted[0])
+                    weighted_table = gr.Dataframe(value=initial_weighted[1], interactive=False,
+                                                  label="Conteos y exposición de los tres terciles")
+                    weighted_note = gr.Markdown(value=initial_weighted[2])
+                    weighted_inputs = [audit_rep, weighted_profile]
+                    weighted_outputs = [weighted_plot, weighted_table, weighted_note]
+                    audit_rep.change(_weighted_view, weighted_inputs, weighted_outputs)
+                    weighted_profile.change(_weighted_view, weighted_inputs, weighted_outputs)
                 with gr.Accordion("Calidad del catálogo · canciones ilustrativas",open=False):
                     overview=ENGINE.illustration_audit
                     no_song=int((overview["display_quality"]=="sin_ejemplo").sum())

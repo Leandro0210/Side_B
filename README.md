@@ -62,6 +62,12 @@ La interfaz inicia con **Artista + etiqueta de muestreo (paper)**. En **Auditor�
 
 La etiqueta de muestreo participa en el vector TF-IDF del primer modo, no verifica el género de la canción. Al retirarla, cambia la elegibilidad: en el perfil latino quedan nueve candidatos, sin relleno artificial. En Descubrir música y Comparar algoritmos se rotulan la representación, el perfil y el Top-K; cada pestaña mantiene su propio selector. Las listas de descubrimiento pueden aplicar decisiones locales, mientras la comparación experimental no las aplica. Fuente: [robustez histórica](data/robustez_v0_2/robustness_overall.csv).
 
+### Exposición ponderada por posición
+
+En **Auditoría ética → Exposición ponderada por posición**, selecciona la representación arriba y, opcionalmente, un perfil. El gráfico compara la proporción de puestos y la exposición ponderada del tercil alto; la tabla incluye los tres terciles. El peso de la posición r es 1/log₂(r+1); se reinicia por consulta y se normaliza por la suma de pesos. No mide atención observada ni demuestra equidad.
+
+Reproducción sin modificar los rankings históricos: `python side_b_weighted_exposure.py --check`. Consulta [metodología y resultados](docs/informes/EXPOSICION_PONDERADA_V013.md).
+
 ### 3. Reproducir las comprobaciones
 
 Desde la raíz, con el entorno virtual activado (PowerShell: `.\.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), ejecutar:
@@ -74,6 +80,7 @@ python side_b_catalog_quality.py
 python side_b_risk_register.py
 python side_b_ethics_closure.py
 python side_b_rubric_review.py
+python side_b_weighted_exposure.py --check
 python generar_figuras_paper.py --check
 ```
 
