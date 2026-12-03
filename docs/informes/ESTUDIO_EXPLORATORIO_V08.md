@@ -15,3 +15,5 @@ No distribuir nuevamente los resultados ni los documentos históricos que los co
 La validación humana permanece pendiente. Una eventual reincorporación requeriría autorización verificable, revisión de riesgo de divulgación y evidencia metodológica adecuada. El uso académico local del prototipo no autoriza su despliegue público.
 
 La [metodología futura v0.22](PROTOCOLO_EVALUACION_V022.md) especifica NE, omisiones y denominadores prospectivos; no rehabilita los relatos retirados ni acredita autorización. Las comprobaciones son sintéticas.
+
+**Revisión de cierre:** se comprobó que existen ramas anteriores a la retirada con copias de los archivos retirados. El árbol vigente se mantiene sin esos resultados; la revisión de acceso, ramas, commits históricos y copias externas sigue abierta. No se deben difundir versiones históricas. No se afirma retirada definitiva.

@@ -1,15 +1,22 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-if not exist ".venv\Scripts\python.exe" (
-  echo [SIDE B] No existe el entorno virtual .venv
-  echo Abre PowerShell aqui y ejecuta: py -m venv .venv
-  echo Luego: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-  pause
-  exit /b 1
+set "PY=.venv\Scripts\python.exe"
+if exist "..\side_b_venv_v021\Scripts\python.exe" set "PY=..\side_b_venv_v021\Scripts\python.exe"
+if not exist "%PY%" (
+  echo [SIDE B] Falta un entorno virtual congelado.
+  echo Ejecuta: py -3.12 -m venv .venv
+  echo Luego: .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+  goto :failure
 )
-".venv\Scripts\python.exe" app_gradio.py
-if errorlevel 1 (
-  echo [SIDE B] La aplicacion no pudo iniciarse. Revisa el error de arriba.
-  pause
-)
+"%PY%" -m pip check
+if errorlevel 1 goto :failure
+"%PY%" side_b_environment.py --check
+if errorlevel 1 goto :failure
+"%PY%" app_gradio.py
+if errorlevel 1 goto :failure
+exit /b 0
+:failure
+echo [SIDE B] No se pudo iniciar. Revisa el diagnostico y README.md.
+pause
+exit /b 1

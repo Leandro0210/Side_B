@@ -9,3 +9,7 @@ La decisión se documenta en [nota de retirada](../informes/ESTUDIO_EXPLORATORIO
 ## Alcance
 
 Se conservan 72 artistas, 576 grabaciones, cuatro políticas y resultados computacionales. No se presenta evidencia de satisfacción humana ni equidad universal. La publicación editorial formal exige completar los requisitos aplicables, incluido ORCID, elementos trilingües, documento editable y similitud. No se certifica cumplimiento editorial íntegro.
+
+## Estado de entrega académica
+
+El PDF vigente se conserva sin cambios. Los análisis técnicos posteriores (v0.13–v0.22) están en el [índice de documentación](../INDICE.md) y el [cierre académico](../ENTREGA_ACADEMICA.md); aún no están integrados en el PDF ni sincronizados con Word. La corrección bibliográfica y edición formal se posponen. No distribuir versiones antiguas ni afirmar que el manuscrito está listo para envío editorial.
